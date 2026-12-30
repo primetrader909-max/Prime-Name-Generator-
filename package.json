@@ -1,17 +1,753 @@
 
-{
-  "name": "prime-name-generator",
-  "version": "1.0.0",
-  "private": true,
-  "description": "PRIME Name Generator Android app",
-  "scripts": {
-    "build": "mkdir -p www && cp index.html style.css script.js www/"
-  },
-  "dependencies": {
-    "@capacitor/core": "^7.4.3"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^7.4.3",
-    "@capacitor/android": "^7.4.3"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME Name Generator</title>
+
+<style>
+:root {
+  --bg: #030712;
+  --panel: #0a1222;
+  --blue: #00e5ff;
+  --red: #ff304f;
+  --green: #00ef91;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 27px 12px;
+  background: #050a16;
+  border-bottom: 1px solid #00e5ff55;
+  box-shadow: 0 4px 25px #00e5ff12;
+}
+
+.logo {
+  font-size: clamp(25px, 6vw, 36px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0;
+  color: var(--blue);
+  text-shadow: 0 0 8px #00e5ff, 0 0 25px #00e5ff55;
+}
+
+header p {
+  color: #a9bed4;
+  font-size: 13px;
+}
+
+main {
+  max-width: 820px;
+  padding: 18px 13px 40px;
+  margin: auto;
+}
+
+.panel {
+  background: linear-gradient(145deg, #0b1528, #070d19);
+  border: 1px solid #00e5ff55;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 18px #00e5ff0b;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 15px 0 8px;
+  font-size: 14px;
+  color: #dbe9ff;
+}
+
+input[type="text"], select {
+  width: 100%;
+  padding: 14px;
+  background: #030916;
+  border: 1px solid #24405b;
+  border-radius: 10px;
+  outline: none;
+  color: white;
+  font-size: 15px;
+}
+
+input[type="text"]:focus, select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 12px #00e5ff44;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.cat {
+  padding: 13px 7px;
+  border: 1px solid #29405c;
+  border-radius: 9px;
+  color: white;
+  background: #101b2e;
+}
+
+.cat.active {
+  color: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 12px #00e5ff33;
+  background: #071c2a;
+}
+
+.primary {
+  width: 100%;
+  padding: 15px;
+  margin-top: 17px;
+  border: 1px solid var(--blue);
+  border-radius: 10px;
+  background: var(--blue);
+  color: #001019;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 0 18px #00e5ff33;
+}
+
+.primary:hover {
+  box-shadow: 0 0 25px #00e5ff88;
+}
+
+.green-btn {
+  background: var(--green);
+  color: #00180c;
+  border: 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+}
+
+.red-btn {
+  background: var(--red);
+  color: white;
+  border: 0;
+  padding: 10px 13px;
+  border-radius: 8px;
+}
+
+.secondary {
+  background: #111d30;
+  color: white;
+  border: 1px solid #304661;
+  padding: 10px 13px;
+  border-radius: 8px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.checkline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c5d3e5;
+  font-size: 13px;
+}
+
+.checkline input {
+  accent-color: var(--green);
+}
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-head h2 {
+  margin-bottom: 0;
+}
+
+#count {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-top: 10px;
+  background: #050b17;
+  border: 1px solid #203750;
+  border-radius: 10px;
+}
+
+.name-row input[type="checkbox"] {
+  accent-color: var(--green);
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+
+.generated-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.copy-one {
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  background: transparent;
+  border-radius: 7px;
+  padding: 8px;
+}
+
+.fav-one {
+  color: var(--red);
+  border: 1px solid #ff304f66;
+  background: transparent;
+  border-radius: 7px;
+  padding: 8px;
+}
+
+.preview {
+  padding: 22px 12px;
+  background: #030b17;
+  border: 1px dashed #00e5ff99;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 0 18px #00e5ff0b;
+}
+
+#extraPanel {
+  color: #b8c9dc;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.extra-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 11px;
+  border: 1px solid #203750;
+  border-radius: 8px;
+  background: #050b17;
+}
+
+.extra-item span {
+  overflow-wrap: anywhere;
+}
+
+#toast {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: 90%;
+  text-align: center;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--green);
+  color: #00180c;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #8295ad;
+  font-size: 12px;
+}
+
+@media (min-width: 600px) {
+  .categories {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 class="logo">PRIME NAME GENERATOR</h1>
+  <p>Create unique names for your online identity</p>
+</header>
+
+<main>
+
+<section class="panel">
+  <h2>Create Your Name</h2>
+
+  <label for="nameInput">Enter your name or keyword</label>
+  <input id="nameInput" type="text" maxlength="30"
+  placeholder="Example: Prime">
+
+  <label>Choose Category</label>
+  <div class="categories">
+    <button class="cat active" data-cat="gaming">Gaming</button>
+    <button class="cat" data-cat="tiktok">TikTok</button>
+    <button class="cat" data-cat="youtube">YouTube</button>
+    <button class="cat" data-cat="instagram">Instagram</button>
+    <button class="cat" data-cat="cool">Cool Names</button>
+  </div>
+
+  <label for="styleSelect">Choose Style</label>
+  <select id="styleSelect">
+    <option value="all">Mixed Styles</option>
+    <option value="symbols">Symbols</option>
+    <option value="fancy">Fancy</option>
+    <option value="minimal">Minimal</option>
+    <option value="brackets">Brackets</option>
+  </select>
+
+  <label class="checkline">
+    <input type="checkbox" id="removeEmoji">
+    Remove emojis
+  </label>
+
+  <button class="primary" id="generateBtn">
+    GENERATE MY NAMES
+  </button>
+</section>
+
+<section class="panel">
+  <div class="result-head">
+    <h2 id="listTitle">Your Names</h2>
+    <span id="count">0 names</span>
+  </div>
+
+  <div class="options">
+    <button class="green-btn" id="copyAll">Copy All</button>
+    <button class="secondary" id="selectAll">Select All</button>
+    <button class="red-btn" id="clearSelected">Clear Selection</button>
+    <button class="secondary" id="copySelected">Copy Selected</button>
+  </div>
+
+  <div id="stylesList">
+    <p>Enter a name and generate your first names.</p>
+  </div>
+
+  <button class="primary" id="moreBtn">GENERATE MORE</button>
+</section>
+
+<section class="panel">
+  <h2>Name Preview</h2>
+  <div class="preview" id="previewText">PRIME</div>
+  <button class="green-btn" id="copyPreview"
+  style="margin-top:12px">Copy Preview</button>
+</section>
+
+<section class="panel">
+  <h2>Your Toolkit</h2>
+  <div class="options">
+    <button class="secondary" id="favoritesBtn">Favorites</button>
+    <button class="secondary" id="historyBtn">History</button>
+    <button class="secondary" id="aboutBtn">About</button>
+  </div>
+  <div id="extraPanel"></div>
+</section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<footer>PRIME Name Generator</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const nameInput = $("nameInput");
+  const styleSelect = $("styleSelect");
+  const removeEmoji = $("removeEmoji");
+  const generateBtn = $("generateBtn");
+  const stylesList = $("stylesList");
+  const count = $("count");
+  const previewText = $("previewText");
+  const toast = $("toast");
+  const extraPanel = $("extraPanel");
+
+  let category = "gaming";
+  let generatedNames = [];
+  let favorites = load("prime_favorites");
+  let history = load("prime_history");
+  let toastTimer;
+
+  function load(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
+
+  function notify(message) {
+    toast.textContent = message;
+    toast.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.style.display = "none";
+    }, 2200);
+  }
+
+  function clean(value) {
+    return value.trim().replace(/\s+/g, " ").slice(0, 30);
+  }
+
+  function getBase() {
+    return clean(nameInput.value) || "Prime";
+  }
+
+  const templates = {
+    gaming: [
+      "{x}X", "亗{x}亗", "乂{x}乂", "『{x}』",
+      "么{x}么", "꧁{x}꧂", "ツ{x}ツ", "{x}YT",
+      "OP_{x}", "Dark{x}", "Shadow{x}", "{x}Gaming",
+      "亗{X}亗", "『OP』{x}", "{x}々"
+    ],
+    tiktok: [
+      "Its{x}", "Real{x}", "{x}.official", "Hey{x}",
+      "itz_{x}", "The{x}", "x.{x}", "{x}Vibes",
+      "Only{x}", "xo{x}", "iAm{x}", "{x}ツ",
+      "its.{x}", "Not{x}", "TheReal{x}"
+    ],
+    youtube: [
+      "{x}YT", "{x}Plays", "Its{x}YT", "{x}Studio",
+      "Real{x}", "{x}Official", "HeyIts{x}", "{x}TV",
+      "Pro{x}", "The{x}Show", "{x}Zone", "Xx{x}xX",
+      "{x}Gaming", "Ultra{x}", "Next{x}"
+    ],
+    instagram: [
+      "{x}.official", "its.{x}", "the.{x}", "{x}.x",
+      "hey.{x}", "real.{x}", "i.am.{x}", "{x}.vibes",
+      "only.{x}", "xo.{x}", "{x}_world", "itsme.{x}",
+      "{x}.daily", "not.{x}", "{x}.here"
+    ],
+    cool: [
+      "Nova{x}", "Zyro{x}", "Vex{x}", "Neo{x}",
+      "Legend{x}", "Alpha{x}", "Ghost{x}", "Blaze{x}",
+      "Royal{x}", "Prime{x}", "Elite{x}", "Zen{x}",
+      "Cyber{x}", "Frost{x}", "Apex{x}"
+    ]
+  };
+
+  const symbols = ["亗", "乂", "ツ", "么", "々", "彡"];
+  const fancyMap = {
+    a:"𝒶", b:"𝒷", c:"𝒸", d:"𝒹", e:"ℯ",
+    f:"𝒻", g:"ℊ", h:"𝒽", i:"𝒾", j:"𝒿",
+    k:"𝓀", l:"𝓁", m:"𝓂", n:"𝓃", o:"ℴ",
+    p:"𝓅", q:"𝓆", r:"𝓇", s:"𝓈", t:"𝓉",
+    u:"𝓊", v:"𝓋", w:"𝓌", x:"𝓍", y:"𝓎",
+    z:"𝓏"
+  };
+
+  function fancy(text) {
+    return text.replace(/[a-z]/gi, ch => {
+      const mapped = fancyMap[ch.toLowerCase()] || ch;
+      return ch === ch.toUpperCase()
+        ? mapped.toUpperCase()
+        : mapped;
+    });
+  }
+
+  function makeNames(amount) {
+    const base = getBase();
+    const source = templates[category] || templates.cool;
+    const style = styleSelect.value;
+    const output = [];
+
+    for (let i = 0; i < amount; i++) {
+      const template = source[(i + generatedNames.length) % source.length];
+      let result = template.replace(/\{x\}/g, base)
+        .replace(/\{X\}/g, base.toUpperCase());
+
+      if (style === "symbols") {
+        result = symbols[i % symbols.length] + result +
+          symbols[(i + 2) % symbols.length];
+      } else if (style === "fancy") {
+        result = fancy(result);
+      } else if (style === "minimal") {
+        result = result.replace(/[亗乂ツ么꧁꧂『』々彡]/g, "")
+          .replace(/[._]/g, "");
+      } else if (style === "brackets") {
+        result = "『" + result + "』";
+      } else {
+        const variants = [
+          result,
+          "亗" + result + "亗",
+          "乂" + result + "乂",
+          "꧁" + result + "꧂",
+          "ツ" + result + "ツ"
+        ];
+        result = variants[i % variants.length];
+      }
+
+      if (removeEmoji.checked) {
+        result = result.replace(
+          /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""
+        );
+      }
+
+      if (!output.includes(result) &&
+          !generatedNames.includes(result)) {
+        output.push(result);
+      }
+    }
+
+    return output;
+  }
+
+  function renderNames() {
+    stylesList.replaceChildren();
+
+    if (!generatedNames.length) {
+      stylesList.textContent = "No names yet. Generate some names first.";
+      count.textContent = "0 names";
+      return;
+    }
+
+    generatedNames.forEach((name, index) => {
+      const row = document.createElement("div");
+      row.className = "name-row";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "name-check";
+      checkbox.setAttribute("aria-label", "Select " + name);
+
+      const text = document.createElement("span");
+      text.className = "generated-name";
+      text.textContent = name;
+
+      const copy = document.createElement("button");
+      copy.className = "copy-one";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", () => copyText(name));
+
+      const fav = document.createElement("button");
+      fav.className = "fav-one";
+      fav.textContent = favorites.includes(name) ? "♥" : "♡";
+      fav.setAttribute("aria-label", "Toggle favorite");
+      fav.addEventListener("click", () => {
+        if (favorites.includes(name)) {
+          favorites = favorites.filter(item => item !== name);
+          notify("Removed from favorites");
+        } else {
+          favorites.unshift(name);
+          notify("Added to favorites");
+        }
+        save("prime_favorites", favorites);
+        renderNames();
+      });
+
+      row.append(checkbox, text, copy, fav);
+      stylesList.appendChild(row);
+    });
+
+    count.textContent = generatedNames.length + " names";
+    previewText.textContent = generatedNames[0] || getBase();
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.style.position = "fixed";
+        field.style.left = "-9999px";
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand("copy");
+        field.remove();
+        if (!ok) throw new Error("Copy failed");
+      }
+      notify("Copied successfully!");
+    } catch {
+      notify("Copy failed. Please select and copy manually.");
+    }
+  }
+
+  function generate(more) {
+    if (!more) generatedNames = [];
+
+    const newNames = makeNames(15);
+    generatedNames = [...generatedNames, ...newNames];
+
+    if (generatedNames.length === 0) {
+      notify("Try another category or style");
+      return;
+    }
+
+    history.unshift({
+      name: getBase(),
+      category: category,
+      time: new Date().toLocaleString()
+    });
+
+    history = history.slice(0, 50);
+    save("prime_history", history);
+
+    $("listTitle").textContent = "Your " +
+      category.charAt(0).toUpperCase() + category.slice(1) + " Names";
+
+    renderNames();
+    notify("Names generated!");
+  }
+
+  document.querySelectorAll(".cat").forEach(button => {
+    button.addEventListener("click", () => {
+      category = button.dataset.cat;
+
+      document.querySelectorAll(".cat").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
+
+      if (generatedNames.length) generate(false);
+    });
+  });
+
+  generateBtn.addEventListener("click", () => generate(false));
+  $("moreBtn").addEventListener("click", () => generate(true));
+
+  nameInput.addEventListener("input", () => {
+    previewText.textContent = getBase();
+  });
+
+  $("copyAll").addEventListener("click", () => {
+    if (!generatedNames.length) return notify("Generate names first");
+    copyText(generatedNames.join("\n"));
+  });
+
+  $("selectAll").addEventListener("click", () => {
+    document.querySelectorAll(".name-check").forEach(box => {
+      box.checked = true;
+    });
+    notify("All names selected");
+  });
+
+  $("clearSelected").addEventListener("click", () => {
+    document.querySelectorAll(".name-check").forEach(box => {
+      box.checked = false;
+    });
+    notify("Selection cleared");
+  });
+
+  $("copySelected").addEventListener("click", () => {
+    const selected = [...document.querySelectorAll(".name-check:checked")]
+      .map(box => box.parentElement.querySelector(".generated-name").textContent);
+
+    if (!selected.length) return notify("Select names first");
+    copyText(selected.join("\n"));
+  });
+
+  $("copyPreview").addEventListener("click", () => {
+    copyText(previewText.textContent);
+  });
+
+  $("favoritesBtn").addEventListener("click", () => {
+    extraPanel.replaceChildren();
+
+    if (!favorites.length) {
+      extraPanel.textContent = "No favorites saved yet.";
+      return;
+    }
+
+    favorites.forEach(name => {
+      const row = document.createElement("div");
+      row.className = "extra-item";
+
+      const text = document.createElement("span");
+      text.textContent = name;
+
+      const copy = document.createElement("button");
+      copy.className = "copy-one";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", () => copyText(name));
+
+      row.append(text, copy);
+      extraPanel.appendChild(row);
+    });
+  });
+
+  $("historyBtn").addEventListener("click", () => {
+    extraPanel.replaceChildren();
+
+    if (!history.length) {
+      extraPanel.textContent = "Your generation history will appear here.";
+      return;
+    }
+
+    history.slice(0, 20).forEach(item => {
+      const row = document.createElement("div");
+      row.className = "extra-item";
+
+      const text = document.createElement("span");
+      text.textContent = item.name + " · " + item.category;
+
+      row.appendChild(text);
+      extraPanel.appendChild(row);
+    });
+  });
+
+  $("aboutBtn").addEventListener("click", () => {
+    extraPanel.textContent =
+      "PRIME Name Generator helps you create unique gaming, " +
+      "TikTok, YouTube, Instagram and cool names. " +
+      "Choose a category, select a style and generate your names.";
+  });
+
+  renderNames();
+})();
+</script>
+
+</body>
+</html>

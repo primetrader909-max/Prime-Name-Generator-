@@ -1,66 +1,38 @@
 
+"use strict";
+
 /*
- * Prime Name Generator
- * Google AdSense Integration
+ * PRIME Name Generator advertising setup.
+ *
+ * This file only manages placeholder slots.
+ * To display real ads:
+ * 1. Apply to an advertising network such as Google AdSense.
+ * 2. Get approval for your website.
+ * 3. Add the publisher/client ID and approved ad-unit details.
+ * 4. Follow the provider's policies and consent requirements.
+ *
+ * Never insert a made-up publisher ID.
+ * Never click your own ads to earn money.
  */
 
-const ADS_CONFIG = {
-    enabled: false,
+document.addEventListener("DOMContentLoaded", () => {
+  const slots = document.querySelectorAll("[data-ad-slot]");
 
-    publisherId: "ca-pub-XXXXXXXXXXXXXXXX",
+  slots.forEach((slot) => {
+    slot.setAttribute("aria-label", "Advertisement placeholder");
 
-    adSlots: {
-        banner: "YOUR_BANNER_AD_SLOT",
-        rectangle: "YOUR_RECTANGLE_AD_SLOT"
-    }
-};
-
-function loadGoogleAds() {
-    if (!ADS_CONFIG.enabled) {
-        console.log("Ads are currently disabled.");
-        return;
+    if (!slot.querySelector(".ad-label")) {
+      const label = document.createElement("span");
+      label.className = "ad-label";
+      label.textContent = "ADVERTISEMENT";
+      slot.appendChild(label);
     }
 
-    if (!ADS_CONFIG.publisherId.startsWith("ca-pub-")) {
-        console.error("Invalid AdSense Publisher ID.");
-        return;
+    if (!slot.querySelector(".ad-content")) {
+      const content = document.createElement("div");
+      content.className = "ad-content";
+      content.textContent = "Ad placement ready for approved network setup.";
+      slot.appendChild(content);
     }
-
-    const script = document.createElement("script");
-
-    script.async = true;
-    script.src =
-        "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
-        ADS_CONFIG.publisherId;
-
-    script.crossOrigin = "anonymous";
-
-    document.head.appendChild(script);
-}
-
-function showAd(containerId, slotId) {
-    if (!ADS_CONFIG.enabled) return;
-
-    const container = document.getElementById(containerId);
-    if (!container) return;
-
-    container.innerHTML = `
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="${ADS_CONFIG.publisherId}"
-             data-ad-slot="${slotId}"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-    `;
-
-    try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (error) {
-        console.error("Ad loading error:", error);
-    }
-}
-
-window.PrimeAds = {
-    loadGoogleAds,
-    showAd
-};
+  });
+});

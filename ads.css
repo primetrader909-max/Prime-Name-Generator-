@@ -1,24 +1,41 @@
 
-.ad-container {
-    width: 100%;
-    min-height: 90px;
-    margin: 25px auto;
-    padding: 12px;
-    text-align: center;
-    background: #15182b;
-    border: 1px solid #ffffff20;
-    border-radius: 14px;
-    overflow: hidden;
+/* PRIME advertising layout */
+.ad-slot {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+  margin: 18px auto;
+  overflow: hidden;
+  text-align: center;
+  background: rgba(4, 13, 28, .82);
+  border: 1px dashed rgba(93, 145, 192, .38);
+  border-radius: 12px;
 }
-
 .ad-label {
-    display: block;
-    color: #999;
-    font-size: 11px;
-    margin-bottom: 10px;
+  display: block;
+  padding-top: 10px;
+  color: #7189a8;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
-
-.ad-container ins.adsbygoogle {
-    display: block;
-    width: 100%;
+.ad-content {
+  min-height: 65px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #7e94b0;
+  font-size: 11px;
+}
+.ad-slot ins.adsbygoogle {
+  display: block;
+  width: 100%;
+  min-height: 90px;
+}
+.ad-slot.ad-loaded {
+  border-style: solid;
+  border-color: rgba(24, 186, 255, .2);
+}
+@media (max-width: 480px) {
+  .ad-slot { min-height: 80px; }
+  .ad-content { min-height: 55px; }
 }

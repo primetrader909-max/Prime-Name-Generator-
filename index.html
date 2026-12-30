@@ -3,87 +3,149 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b18">
-
-  <title>Prime Name Generator | Stylish Names</title>
-  <meta name="description" content="Generate beautiful, stylish and unique names with Prime Name Generator.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030817">
+  <meta name="description" content="Create stylish gaming and social media names with PRIME Name Generator.">
+  <title>PRIME Name Generator | Create Your Identity</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="ads.css">
+  <script src="ads.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <div class="background-glow"></div>
 
-<header class="header">
-  <div class="logo">✦ PRIME</div>
-  <span class="tagline">NAME GENERATOR</span>
-</header>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PRIME home">
+      <span class="brand-icon">P</span>
+      <span>PRIME<span class="brand-light">GEN</span></span>
+    </a>
+    <span class="status-pill"><span class="status-dot"></span> NAME STUDIO</span>
+  </header>
 
-<main class="main">
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span>✦</span> YOUR NAME. YOUR IDENTITY.</div>
+      <h1>MAKE YOUR NAME<br><span>LEGENDARY.</span></h1>
+      <p>Create unique names with 100 style combinations for gaming and social media.</p>
+    </section>
 
-  <section class="hero">
-    <div class="hero-badge">✦ PREMIUM NAME STYLES</div>
+    <section class="glass-card input-card">
+      <label class="field-label" for="nameInput">ENTER YOUR NAME</label>
+      <input id="nameInput" type="text" maxlength="24"
+        placeholder="Type your name here..." value="PRIME" autocomplete="off">
+      <label class="check-row">
+        <input type="checkbox" id="removeEmojis">
+        <span class="custom-check"></span>
+        <span>Remove emojis and decorative symbols</span>
+      </label>
+      <button class="button button-primary full-width" id="generateBtn">
+        <span>✦</span> GENERATE MY NAME
+      </button>
+    </section>
 
-    <h1>Create Your<br>
-      <span>Unique Identity</span>
-    </h1>
-
-    <p>Turn your ordinary name into something extraordinary.</p>
-  </section>
-
-  <section class="generator">
-    <label for="nameInput">ENTER YOUR NAME</label>
-
-    <input
-      type="text"
-      id="nameInput"
-      placeholder="Enter your name here..."
-      maxlength="30"
-      autocomplete="off"
-    >
-
-    <button id="generateBtn" type="button">
-      ✨ Generate Stylish Names
-    </button>
-  </section>
-
-  <section class="ad-container">
-    <span class="ad-label">Advertisement</span>
-    <div id="top-ad"></div>
-  </section>
-
-  <section class="results-section">
-    <h2>Your Stylish Names</h2>
-    <p class="results-subtitle">Choose your favourite design and copy it.</p>
-
-    <div id="results" class="results">
-      <div class="empty-state">
-        <span>✦</span>
-        <p>Your stylish names will appear here.</p>
+    <section class="category-section">
+      <div class="section-heading">
+        <div><span class="section-kicker">CHOOSE YOUR VIBE</span><h2>Categories</h2></div>
+        <span class="count-pill">04 CATEGORIES</span>
       </div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category active" data-category="gaming">
+          <span class="category-icon">⚔</span><span class="category-name">Gaming</span>
+          <span class="category-desc">IGN & esports</span>
+        </button>
+        <button class="category" data-category="tiktok">
+          <span class="category-icon">♪</span><span class="category-name">TikTok</span>
+          <span class="category-desc">Creator names</span>
+        </button>
+        <button class="category" data-category="youtube">
+          <span class="category-icon">▶</span><span class="category-name">YouTube</span>
+          <span class="category-desc">Channel names</span>
+        </button>
+        <button class="category" data-category="instagram">
+          <span class="category-icon">◎</span><span class="category-name">Instagram</span>
+          <span class="category-desc">Profile styles</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="top">
+      <span class="ad-label">ADVERTISEMENT</span>
+      <div class="ad-content">Ad space · Publisher setup required</div>
     </div>
-  </section>
 
-  <section class="ad-container">
-    <span class="ad-label">Advertisement</span>
-    <div id="bottom-ad"></div>
-  </section>
+    <section class="glass-card styles-card">
+      <div class="section-heading styles-heading">
+        <div><span class="section-kicker">MADE FOR YOUR STYLE</span><h2 id="resultsTitle">Gaming Styles</h2></div>
+        <span class="count-pill" id="styleCount">15 STYLES</span>
+      </div>
+      <p class="subtext">Select the styles you like. Copy one name or copy your selected names together.</p>
 
-</main>
+      <div class="toolbar">
+        <button class="button button-small" id="selectAllBtn">Select all</button>
+        <button class="button button-small" id="clearSelectionBtn">Clear</button>
+        <button class="button button-primary button-small" id="copySelectedBtn">Copy selected</button>
+      </div>
 
-<footer class="footer">
-  <div class="logo">✦ PRIME</div>
-  <p>Make Every Name Extraordinary.</p>
-  <small>© 2026 Prime Name Generator</small>
-</footer>
+      <div id="stylesList" class="styles-list"></div>
+      <button class="button button-outline full-width more-btn" id="moreStylesBtn">SHOW ALL 100 STYLES</button>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
 
-<script src="ads.js"></script>
-<script src="script.js"></script>
+    <section class="glass-card preview-card">
+      <span class="section-kicker">YOUR LIVE PREVIEW</span>
+      <div class="preview-name" id="previewName">亗 PRIME 亗</div>
+      <div class="preview-actions">
+        <button class="button button-primary" id="copyPreviewBtn">▣ Copy name</button>
+        <button class="button button-outline" id="favoriteBtn">☆ Favorite</button>
+      </div>
+    </section>
 
+    <section class="glass-card saved-card">
+      <div class="section-heading">
+        <div><span class="section-kicker">YOUR COLLECTION</span><h2>Saved Names</h2></div>
+        <span class="count-pill" id="favoriteCount">0 SAVED</span>
+      </div>
+      <div id="favoritesList" class="saved-list">
+        <p class="empty-note">Your favorite names will appear here.</p>
+      </div>
+      <button class="button button-outline full-width" id="clearFavoritesBtn">Clear favorites</button>
+    </section>
+
+    <section class="glass-card vip-card">
+      <span class="vip-label">PRIME VIP</span>
+      <h2>LEVEL UP YOUR STYLE.</h2>
+      <p class="subtext">Planned premium experience with an ad-free option and extra features.</p>
+      <div class="plans">
+        <div class="plan"><span>1 MONTH</span><strong>Rs. 199</strong><small>Monthly plan</small></div>
+        <div class="plan plan-featured"><span>6 MONTHS</span><strong>Rs. 899</strong><small>Half-year plan</small></div>
+        <div class="plan"><span>1 YEAR</span><strong>Rs. 1,499</strong><small>Yearly plan</small></div>
+      </div>
+      <button class="button button-primary full-width" id="vipBtn">EXPLORE VIP</button>
+      <p class="fine-print">Preview prices only. Payments and VIP access are not activated.</p>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom">
+      <span class="ad-label">ADVERTISEMENT</span>
+      <div class="ad-content">Ad space · Publisher setup required</div>
+    </div>
+
+    <section class="bottom-links">
+      <button class="button button-outline" id="historyBtn">◷ Recent names</button>
+      <button class="button button-outline" id="aboutBtn">ⓘ About PRIME</button>
+    </section>
+
+    <section class="glass-card history-card hidden" id="historyPanel">
+      <div class="section-heading"><h2>Recent Names</h2><button class="button button-small" id="closeHistoryBtn">Close</button></div>
+      <div id="historyList" class="saved-list"></div>
+      <button class="button button-outline full-width" id="clearHistoryBtn">Clear history</button>
+    </section>
+
+    <footer>
+      <div class="footer-brand">PRIME<span>GEN</span></div>
+      <p>CREATE YOUR IDENTITY.</p>
+      <small>© <span id="year"></span> PRIME Name Generator</small>
+    </footer>
+  </main>
 </body>
 </html>

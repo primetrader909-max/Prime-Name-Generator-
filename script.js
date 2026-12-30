@@ -16,53 +16,54 @@ let selectedNames = new Set();
 
 const templates = {
   gaming: [
-    "亗{n}亗", "乂{n}乂", "『{n}』", "ツ{n}ツ",
-    "꧁{n}꧂", "{n}YT", "{n}OP", "Dark{n}",
-    "Pro{n}", "Shadow{n}", "King{n}", "Ghost{n}",
-    "Legend{n}", "Its{n}", "Real{n}", "{n}Plays",
-    "{n}Gaming", "x{n}x", "The{n}", "Ultra{n}",
-    "Mr{n}", "Elite{n}", "Fear{n}", "{n}X",
-    "Savage{n}", "Venom{n}", "Alpha{n}", "Noob{n}",
-    "Sniper{n}", "Official{n}"
+    "亗{n}亗", "乂{n}乂", "『{n}』", "꧁{n}꧂",
+    "{n}OP", "{n}Clutch", "Dark{n}", "Ghost{n}",
+    "Pro{n}", "{n}Slayer", "{n}Sniper", "{n}Legend",
+    "{n}Gaming", "{n}Plays", "King{n}", "x{n}x",
+    "{n}Reaper", "{n}Phantom", "Its{n}", "Real{n}",
+    "{n}Ace", "NoMercy{n}", "{n}Destroyer",
+    "Elite{n}", "{n}OnTop", "Savage{n}",
+    "{n}Warrior", "Alpha{n}", "{n}Hunter", "Venom{n}"
   ],
 
   tiktok: [
-    "its.{n}", "{n}.x", "real.{n}", "{n}.vibes",
-    "hey.{n}", "not.{n}", "only.{n}", "{n}.era",
-    "im.{n}", "{n}.daily", "the.{n}", "{n}xo",
-    "{n}.clips", "{n}.editz", "just.{n}", "{n}.world",
-    "your.{n}", "{n}._x", "{n}.tok", "whois.{n}",
-    "{n}.live", "itz.{n}", "{n}.official", "{n}.hub",
-    "itzme.{n}", "{n}.zone", "realx.{n}", "{n}.mood",
-    "{n}.vibesx", "callme.{n}"
+    "its.{n}", "{n}.xo", "hey.{n}", "{n}.vibes",
+    "not.{n}", "{n}._", "whois.{n}", "im.{n}",
+    "{n}.luv", "{n}.era", "only.{n}", "{n}.444",
+    "itz.{n}", "{n}.priv", "real.{n}", "{n}.jpg",
+    "callme.{n}", "{n}.szn", "{n}xoxo", "ur.{n}",
+    "{n}.wrld", "{n}.daily", "just.{n}", "{n}.tok",
+    "{n}.core", "{n}.angel", "{n}.mood", "luv.{n}",
+    "{n}.online", "the.{n}", "{n}.star", "{n}.edit"
   ],
 
   youtube: [
-    "{n} TV", "{n} Gaming", "Its {n}", "The {n} Show",
-    "{n} Official", "{n} Studios", "{n} World",
-    "{n} Plays", "{n} Zone", "{n} Central",
-    "Real {n}", "{n} Network", "{n} Vlogs",
-    "{n} Shorts", "{n} Hub", "Team {n}",
-    "{n} Universe", "{n} Live", "Super {n}",
-    "{n} Productions", "{n} Media", "{n} Nation",
-    "{n} Channel", "Only {n}", "{n} Studio",
-    "Daily {n}", "{n} Creations", "{n} Vision",
-    "Next {n}", "TheReal {n}"
+    "{n} Gaming", "{n} Plays", "{n} Shorts",
+    "{n} Vlogs", "{n} Studios", "{n} Productions",
+    "The {n} Show", "{n} Entertainment", "{n} Live",
+    "{n} Official", "{n} TV", "{n} Creates",
+    "{n} Adventures", "{n} Reacts", "{n} Tutorials",
+    "{n} Highlights", "{n} Universe", "Daily {n}",
+    "Team {n}", "{n} Central", "{n} Media",
+    "{n} World", "{n} Channel", "{n} Zone",
+    "TheReal{n}", "{n} Unfiltered", "{n} Network",
+    "{n} Reviews", "{n} Studio", "{n} Spotlight"
   ],
 
   instagram: [
-    "its.{n}", "the.{n}", "{n}.xo", "{n}._",
-    "real.{n}", "{n}.vibes", "hey.{n}", "{n}.diary",
-    "{n}.world", "just.{n}", "{n}.jpg", "{n}.edit",
-    "{n}.era", "only.{n}", "{n}.here", "im.{n}",
-    "{n}.official", "{n}.life", "{n}.x", "your.{n}",
-    "{n}.gram", "callme.{n}", "{n}.aesthetic",
-    "{n}.dream", "itsme.{n}", "{n}.cloud",
-    "{n}.angel", "{n}.mood", "whois.{n}", "{n}.archive"
+    "its.{n}", "{n}.jpg", "{n}.diary", "the.{n}",
+    "{n}.archive", "{n}.aesthetic", "real.{n}",
+    "{n}.vibes", "{n}.daily", "hey.{n}", "im.{n}",
+    "{n}.era", "{n}.world", "{n}.studio", "by.{n}",
+    "{n}.frames", "{n}.mood", "{n}.visuals",
+    "only.{n}", "{n}.online", "{n}.here",
+    "lifeof.{n}", "{n}.notes", "{n}.gallery",
+    "{n}.jpgx", "{n}.stories", "{n}.space",
+    "{n}.diaries", "madeby.{n}", "{n}.lens"
   ]
 };
 
-const fancyFonts = [
+const fancyMaps = [
   {
     a:"𝒶",b:"𝒷",c:"𝒸",d:"𝒹",e:"ℯ",f:"𝒻",g:"ℊ",
     h:"𝒽",i:"𝒾",j:"𝒿",k:"𝓀",l:"𝓁",m:"𝓂",n:"𝓃",
@@ -74,31 +75,29 @@ const fancyFonts = [
     h:"𝕙",i:"𝕚",j:"𝕛",k:"𝕜",l:"𝕝",m:"𝕞",n:"𝕟",
     o:"𝕠",p:"𝕡",q:"𝕢",r:"𝕣",s:"𝕤",t:"𝕥",u:"𝕦",
     v:"𝕧",w:"𝕨",x:"𝕩",y:"𝕪",z:"𝕫"
-  },
-  {
-    a:"ａ",b:"ｂ",c:"ｃ",d:"ｄ",e:"ｅ",f:"ｆ",g:"ｇ",
-    h:"ｈ",i:"ｉ",j:"ｊ",k:"ｋ",l:"ｌ",m:"ｍ",n:"ｎ",
-    o:"ｏ",p:"ｐ",q:"ｑ",r:"ｒ",s:"ｓ",t:"ｔ",u:"ｕ",
-    v:"ｖ",w:"ｗ",x:"ｘ",y:"ｙ",z:"ｚ"
   }
 ];
 
 function cleanName(value) {
-  let result = String(value).trim();
+  let result = String(value);
 
   if (removeEmoji && removeEmoji.checked) {
     result = result.replace(
-      /[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu,
+      /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D\u20E3]/gu,
       ""
     );
   }
 
-  return result;
+  return result.trim();
 }
 
-function fontify(value, font) {
-  return [...value].map(char => {
-    return font[char.toLowerCase()] || char;
+function getBaseName() {
+  return cleanName(nameInput?.value || "") || "Prime";
+}
+
+function makeFancy(text, map) {
+  return [...text].map(char => {
+    return map[char.toLowerCase()] || char;
   }).join("");
 }
 
@@ -115,10 +114,6 @@ function showToast(message) {
   }, 2200);
 }
 
-function getBaseName() {
-  return cleanName(nameInput?.value || "") || "Prime";
-}
-
 function generateNames() {
   const base = getBaseName();
   const patterns = templates[activeCat] || templates.gaming;
@@ -126,12 +121,13 @@ function generateNames() {
   generatedNames = [];
 
   patterns.forEach((pattern, index) => {
-    const name = pattern.replace(/\{n\}/g, base);
+    const name = cleanName(pattern.replace(/\{n\}/g, base));
 
-    generatedNames.push(cleanName(name));
+    if (name) generatedNames.push(name);
 
-    if (index < fancyFonts.length) {
-      generatedNames.push(cleanName(fontify(name, fancyFonts[index])));
+    if (index < fancyMaps.length) {
+      const fancy = cleanName(makeFancy(name, fancyMaps[index]));
+      if (fancy) generatedNames.push(fancy);
     }
   });
 
@@ -155,21 +151,17 @@ function renderNames() {
     label.style.flex = "1";
     label.style.overflowWrap = "anywhere";
 
-    const copyButton = document.createElement("button");
-    copyButton.type = "button";
-    copyButton.textContent = "Copy";
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "Copy";
+    copyBtn.addEventListener("click", () => copyText(name));
 
-    copyButton.addEventListener("click", () => {
-      copyText(name);
-    });
+    const selectBtn = document.createElement("button");
+    selectBtn.type = "button";
+    selectBtn.textContent = selectedNames.has(name)
+      ? "Selected ✓" : "Select";
 
-    const selectButton = document.createElement("button");
-    selectButton.type = "button";
-    selectButton.textContent = selectedNames.has(name)
-      ? "Selected ✓"
-      : "Select";
-
-    selectButton.addEventListener("click", () => {
+    selectBtn.addEventListener("click", () => {
       if (selectedNames.has(name)) {
         selectedNames.delete(name);
       } else {
@@ -179,7 +171,7 @@ function renderNames() {
       renderNames();
     });
 
-    item.append(label, copyButton, selectButton);
+    item.append(label, copyBtn, selectBtn);
     stylesList.appendChild(item);
   });
 
@@ -205,7 +197,7 @@ function updatePreview() {
 
 async function copyText(value) {
   if (!value) {
-    showToast("Pehle name select karo");
+    showToast("No name to copy");
     return;
   }
 
@@ -214,18 +206,14 @@ async function copyText(value) {
     showToast("Copied successfully!");
   } catch {
     const area = document.createElement("textarea");
-
     area.value = value;
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-
     document.body.appendChild(area);
     area.select();
 
     const success = document.execCommand("copy");
     area.remove();
 
-    showToast(success ? "Copied!" : "Copy nahi hua");
+    showToast(success ? "Copied!" : "Copy failed");
   }
 
   try {
@@ -250,8 +238,8 @@ document.querySelectorAll(".cat").forEach(button => {
 
     activeCat = category;
 
-    document.querySelectorAll(".cat").forEach(item => {
-      item.classList.toggle("active", item === button);
+    document.querySelectorAll(".cat").forEach(btn => {
+      btn.classList.toggle("active", btn === button);
     });
 
     generateNames();
@@ -259,9 +247,7 @@ document.querySelectorAll(".cat").forEach(button => {
 });
 
 generateBtn?.addEventListener("click", generateNames);
-
 nameInput?.addEventListener("input", generateNames);
-
 removeEmoji?.addEventListener("change", generateNames);
 
 document.getElementById("selectAll")?.addEventListener("click", () => {
@@ -278,7 +264,7 @@ document.getElementById("copySelected")?.addEventListener("click", () => {
   if (selectedNames.size) {
     copyText([...selectedNames].join("\n"));
   } else {
-    showToast("Pehle names select karo");
+    showToast("Select names first");
   }
 });
 
@@ -288,6 +274,7 @@ document.getElementById("copyPreview")?.addEventListener("click", () => {
 
 function openModal(titleText, bodyText) {
   const modal = document.getElementById("modal");
+
   const title = document.getElementById("modalTitle");
   const body = document.getElementById("modalBody");
 
@@ -304,7 +291,7 @@ document.getElementById("closeModal")?.addEventListener("click", () => {
 function openVIP() {
   openModal(
     "PRIME VIP",
-    "Premium features are coming soon. Stay tuned for updates."
+    "Premium features are coming soon."
   );
 }
 
@@ -312,18 +299,10 @@ document.getElementById("vipOpen")?.addEventListener("click", openVIP);
 document.getElementById("vipOpen2")?.addEventListener("click", openVIP);
 
 document.getElementById("favoritesBtn")?.addEventListener("click", () => {
-  try {
-    const favorites = JSON.parse(
-      localStorage.getItem("primeFavorites") || "[]"
-    );
-
-    openModal(
-      "Your Favorites",
-      favorites.length ? favorites.join("\n") : "No favorites saved yet."
-    );
-  } catch {
-    showToast("Favorites open nahi huay");
-  }
+  openModal(
+    "Favorites",
+    "Select names to copy them. Favorite saving needs a separate save button."
+  );
 });
 
 document.getElementById("historyBtn")?.addEventListener("click", () => {
@@ -335,24 +314,21 @@ document.getElementById("historyBtn")?.addEventListener("click", () => {
     openModal(
       "Recent History",
       history.length ? history.slice(-10).reverse().join("\n") :
-        "No history yet."
+      "No history yet."
     );
   } catch {
-    showToast("History open nahi hui");
+    showToast("History unavailable");
   }
 });
 
 document.getElementById("moreBtn")?.addEventListener("click", () => {
-  openModal(
-    "More Features",
-    "More PRIME Name Generator features are coming soon."
-  );
+  openModal("More Features", "More features coming soon.");
 });
 
 document.getElementById("aboutBtn")?.addEventListener("click", () => {
   openModal(
     "About PRIME",
-    "PRIME Name Generator creates stylish name ideas for gaming and social media."
+    "PRIME Name Generator creates names for gaming and social media."
   );
 });
 

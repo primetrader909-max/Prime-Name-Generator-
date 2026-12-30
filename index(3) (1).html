@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Create a unique identity with PRIME Name Generator. Explore stylish names for gaming, sports and social media.">
+<title>PRIME Name Generator</title>
+<style>
+:root{--bg:#050914;--panel:#0a1425;--panel2:#0d1b30;--blue:#00d9ff;--blue2:#008cff;--white:#f4f9ff;--muted:#8ea7c4;--green:#42f5a1;--red:#ff5267;--border:rgba(0,217,255,.38)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#0b2440 0%,#050914 55%);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(100% - 28px,1000px);margin:auto;padding:22px 0 42px}
+header{text-align:center;padding:18px 0 22px}
+.crown{font-size:32px;filter:drop-shadow(0 0 12px var(--blue))}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.08;letter-spacing:1px;margin:10px 0 8px;font-weight:900}
+h1 span{color:var(--blue);text-shadow:0 0 18px #00bfff55}
+.tagline{margin:0;color:#c6d9ed;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:7px 12px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;margin-top:16px}
+.panel{background:linear-gradient(150deg,rgba(12,28,49,.96),rgba(5,12,25,.97));border:1px solid var(--border);border-radius:18px;padding:clamp(16px,3.5vw,26px);box-shadow:0 0 30px #00bfff0b,inset 0 1px #ffffff08;margin-bottom:18px}
+.section-title{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:#d7eaff;font-weight:850;margin:0 0 13px}
+.input-row{display:flex;gap:10px}
+.name-input{width:100%;min-width:0;background:#050b17;border:1px solid #1d5476;border-radius:11px;padding:15px 14px;color:white;outline:none}
+.name-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #00d9ff18}
+.name-input::placeholder{color:#6f88a5}
+.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.category{min-height:91px;background:#071222;border:1px solid #193d5a;border-radius:13px;color:#cfe5fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px 4px;font-size:12px;font-weight:750;transition:.18s}
+.category svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.category.active{border-color:var(--blue);background:linear-gradient(150deg,#06304b,#0a172b);color:var(--blue);box-shadow:0 0 18px #00cfff1b,inset 0 0 12px #00cfff0b}
+.category:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px}
+.primary,.secondary,.copy-btn,.bulk-btn{border:0;border-radius:11px;font-weight:900;letter-spacing:.5px;transition:transform .15s,filter .15s}
+.primary{width:100%;padding:15px;background:linear-gradient(100deg,#00d9ff,#168aff);color:#03101d;box-shadow:0 5px 20px #00aaff22;margin-top:16px}
+.primary:hover,.secondary:hover,.copy-btn:hover,.bulk-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.helper{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}
+.options{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.checkline{display:inline-flex;align-items:center;gap:8px;color:#d2e5f8;font-size:13px}
+.checkline input,.style-check{accent-color:var(--blue);width:17px;height:17px}
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.results-head h2{font-size:19px;margin:0}
+.count{color:var(--blue);font-size:12px;font-weight:800}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-card{min-width:0;background:linear-gradient(145deg,#0b1d32,#07101e);border:1px solid #116184;border-radius:13px;padding:13px;box-shadow:inset 0 0 15px #00cfff06}
+.result-top{display:flex;gap:8px;align-items:flex-start}
+.style-check{flex:0 0 auto;margin-top:5px}
+.result-name{min-width:0;overflow-wrap:anywhere;word-break:break-word;font-size:17px;font-weight:800;line-height:1.45;color:#f5fbff;flex:1}
+.style-label{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#6f9cba;margin:8px 0 10px}
+.copy-btn{width:100%;padding:10px;background:#052a3b;border:1px solid var(--blue);color:var(--blue);font-size:12px}
+.bulk-row{display:flex;gap:10px;margin-top:14px}
+.bulk-btn{flex:1;padding:12px;background:#092a25;border:1px solid #23885d;color:var(--green);font-size:12px}
+.secondary{padding:12px 16px;background:#08182b;border:1px solid #1e5777;color:var(--blue);font-size:12px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 12px;border:1px dashed #24516d;border-radius:12px}
+.hidden{display:none!important}
+.ad-slot{margin-top:18px;min-height:70px;border:1px dashed #27445b;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#67829c;font-size:11px;letter-spacing:1px}
+footer{text-align:center;color:#69829d;font-size:11px;line-height:1.6;padding:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#102b3b;border:1px solid var(--blue);color:#fff;border-radius:999px;padding:11px 17px;font-size:13px;font-weight:750;opacity:0;pointer-events:none;transition:.2s;z-index:5;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:620px){.wrap{width:min(100% - 20px,1000px);padding-top:10px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.category{min-height:78px}.result-grid{grid-template-columns:1fr}.result-card{padding:14px}.result-name{font-size:18px}.panel{border-radius:15px}.results-head h2{font-size:17px}}
+@media(min-width:621px) and (max-width:820px){.categories{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="crown" aria-hidden="true">♛</div>
+  <h1><span>MAKE YOUR NAME</span><br>LEGENDARY GENERATOR</h1>
+  <p class="tagline">Create a Unique Identity</p>
+  <div class="pill">✦ PRIME STYLE STUDIO</div>
+</header>
+
+<main>
+<section class="panel" aria-labelledby="categoryTitle">
+  <h2 class="section-title" id="categoryTitle">01 / Select your category</h2>
+  <div class="categories" id="categories" role="group" aria-label="Choose one category">
+    <button class="category active" type="button" data-category="gaming" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 3.8 5.2l-1 3.2a2.5 2.5 0 0 1-4.1 1.1L14 15H10l-2.7 2.5a2.5 2.5 0 0 1-4.1-1.1l-1-3.2A4 4 0 0 1 6 8Z"/><path d="M7 10v5M4.5 12.5h5M16.5 11.5h.01M19 14h.01"/></svg>
+      <span>Gaming</span>
+    </button>
+    <button class="category" type="button" data-category="sports" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.8 8.5 21 9.4l-4.5 4.4 1.1 6.2L12 17.1l-5.6 2.9 1.1-6.2L3 9.4l6.2-.9L12 3Z"/></svg>
+      <span>Sports</span>
+    </button>
+    <button class="category" type="button" data-category="instagram" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+      <span>Instagram</span>
+    </button>
+    <button class="category" type="button" data-category="youtube" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+      <span>YouTube</span>
+    </button>
+    <button class="category" type="button" data-category="tiktok" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-3.5-4.1"/><path d="M14 3c.6 3.2 2.5 5 6 5.3"/></svg>
+      <span>TikTok</span>
+    </button>
+  </div>
+  <p class="helper">Choose one category. Your styles will match that category.</p>
+</section>
+
+<section class="panel" aria-labelledby="nameTitle">
+  <h2 class="section-title" id="nameTitle">02 / Enter your name</h2>
+  <input class="name-input" id="nameInput" type="text" maxlength="32" placeholder="Enter your name (e.g. Prime)" autocomplete="off" aria-label="Enter your name">
+  <div class="options">
+    <label class="checkline"><input id="removeEmoji" type="checkbox"> Remove emojis</label>
+  </div>
+  <button class="primary" id="generateBtn" type="button">✦ GENERATE 50 STYLES</button>
+  <p class="helper">Generate up to 50 styles at a time. Use Refresh for a fresh set.</p>
+</section>
+
+<section class="panel hidden" id="resultsPanel" aria-live="polite">
+  <div class="results-head">
+    <h2>Your Legendary Styles</h2>
+    <span class="count" id="resultCount">50 STYLES</span>
+  </div>
+  <div class="result-grid" id="results"></div>
+  <div class="bulk-row">
+    <button class="bulk-btn" id="copySelected" type="button">COPY SELECTED</button>
+    <button class="secondary" id="refreshBtn" type="button">↻ REFRESH 50</button>
+  </div>
+  <p class="helper">Select multiple names using the checkboxes, then tap Copy Selected.</p>
+</section>
+
+<!-- Future Google AdSense placement: add the official AdSense script and ad unit here after approval. -->
+<div class="ad-slot" aria-label="Future advertisement placement">ADVERTISEMENT SPACE</div>
+</main>
+<footer>PRIME NAME GENERATOR · Create your own identity<br>Choose a style that feels like you.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const nameInput = $("nameInput");
+  const results = $("results");
+  const resultsPanel = $("resultsPanel");
+  const resultCount = $("resultCount");
+  const removeEmoji = $("removeEmoji");
+  let selectedCategory = "gaming";
+  let currentNames = [];
+  let refreshRound = 0;
+  let toastTimer;
+
+  const symbols = ["亗","乂","メ","々","ツ","彡","么","〆","★","♛","⚡","『","』","乄","ฬ","么","•","×","Ø","Λ","乛","۝"];
+  const fonts = [
+    ["Ａ","Ｂ","Ｃ","Ｄ","Ｅ","Ｆ","Ｇ","Ｈ","Ｉ","Ｊ","Ｋ","Ｌ","Ｍ","Ｎ","Ｏ","Ｐ","Ｑ","Ｒ","Ｓ","Ｔ","Ｕ","Ｖ","Ｗ","Ｘ","Ｙ","Ｚ"],
+    ["𝔸","𝔹","ℂ","𝔻","𝔼","𝔽","𝔾","ℍ","𝕀","𝕁","𝕂","𝕃","𝕄","ℕ","𝕆","ℙ","ℚ","ℝ","𝕊","𝕋","𝕌","𝕍","𝕎","𝕏","𝕐","ℤ"],
+    ["𝐀","𝐁","𝐂","𝐃","𝐄","𝐅","𝐆","𝐇","𝐈","𝐉","𝐊","𝐋","𝐌","𝐍","𝐎","𝐏","𝐐","𝐑","𝐒","𝐓","𝐔","𝐕","𝐖","𝐗","𝐘","𝐙"],
+    ["𝘼","𝘽","𝘾","𝘿","𝙀","𝙁","𝙂","𝙃","𝙄","𝙅","𝙆","𝙇","𝙈","𝙉","𝙊","𝙋","𝙌","𝙍","𝙎","𝙏","𝙐","𝙑","𝙒","𝙓","𝙔","𝙕"],
+    ["𝒜","ℬ","𝒞","𝒟","ℰ","ℱ","𝒢","ℋ","ℐ","𝒥","𝒦","ℒ","ℳ","𝒩","𝒪","𝒫","𝒬","ℛ","𝒮","𝒯","𝒰","𝒱","𝒲","𝒳","𝒴","𝒵"],
+    ["𝖠","𝖡","𝖢","𝖣","𝖤","𝖥","𝖦","𝖧","𝖨","𝖩","𝖪","𝖫","𝖬","𝖭","𝖮","𝖯","𝖰","𝖱","𝖲","𝖳","𝖴","𝖵","𝖶","𝖷","𝖸","𝖹"],
+    ["ᴀ","ʙ","ᴄ","ᴅ","ᴇ","ꜰ","ɢ","ʜ","ɪ","ᴊ","ᴋ","ʟ","ᴍ","ɴ","ᴏ","ᴘ","ǫ","ʀ","s","ᴛ","ᴜ","ᴠ","ᴡ","x","ʏ","ᴢ"]
+  ];
+  const categoryWords = {
+    gaming: ["Shadow","Phantom","Rogue","Venom","Blaze","Sniper","Fury","Ninja","Vortex","Reaper","Legend","Hunter","Storm","Ghost","Titan","Savage","Pixel","Raptor","Nova","Glitch","Demon","Ace","Wraith","Frost","Onyx","Drift","Clutch","Mythic","Rival","Chaos"],
+    sports: ["Striker","MVP","GoalKing","Ace","Champion","Captain","FastBreak","AllStar","PowerPlay","Blitz","Racer","TopScorer","FinalShot","IronWill","Victory","Clutch","ProLeague","RisingStar","Speedster","GamePoint","Playmaker","Underdog","PrimeTime","Legend","Athlete","GoalRush","CourtKing","TrackStar","MatchWinner","Unstoppable"],
+    instagram: ["Its","Real","The","Official","Daily","Vibes","Aura","Frames","Diary","Unfiltered","Muse","Aesthetic","Lens","Moments","Mood","Glow","Wander","Archive","Verse","InFocus","Dreamscape","Echo","Edition","Stories","Lifestyle","Visuals","ByNature","Simply","WorldOf","HeyIts"],
+    youtube: ["Plays","Gaming","TV","Studio","Creates","Central","Hub","Nation","Live","Channel","Clips","Show","Quest","Zone","World","Media","Labs","Reacts","Tutorials","Unboxed","Arena","Verse","Network","Official","Highlights","Daily","Works","Master","Cast","Productions"],
+    tiktok: ["Vibes","Tok","Trend","Loops","Moves","Clips","OnBeat","Daily","Reacts","GlowUp","Rhythm","Moments","FYP","Wave","Editz","Mix","Flow","Spotlight","Bounce","BeatDrop","Viral","Energy","Snaps","Motion","Pop","Remix","Hype","Mood","Creator","Now"]
+  };
+  const templates = {
+    gaming: (n,w,s) => [s[0]+n+s[1], "亗 "+n+" 亗", w+" "+n, n+" "+w, "『"+n+"』", "乂"+n+"乂", n+s[2], s[3]+n, n+"ツ", "么"+n+"么", n+"•"+w, w+"々"+n, n+s[4]+w, "Xx_"+n+"_xX", n+"⚡"+w, "『"+w+"』"+n, "꧁"+n+"꧂", n+"〆", "★"+n+"★", n+"_YT", n+".exe", n+" 亗 "+w, "彡"+n+"彡", n+"メ", "乄"+n+"乄"],
+    sports: (n,w,s) => [n+" "+w, w+n, n+" MVP", "Captain "+n, n+" #1", "Team "+n, n+" United", n+" Athletics", "The "+n+" "+w, n+" Victory", n+" Pro", n+" XI", n+" FC", n+" Elite", n+" All-Star", n+" Champions", "Official "+n, n+" Playmaker", n+" Matchday", n+" Power", "Go "+n, n+" Finals", n+" Academy", n+" Prime", n+" Legacy"],
+    instagram: (n,w,s) => ["its."+n, "the."+n, n+".official", n+"._.vibes", "hey."+n, n+".diary", "real_"+n, n+".aesthetic", "by."+n, n+"._.world", "daily."+n, n+".archive", "its"+n+"xo", n+".in.frames", "theonly"+n, n+"._.mood", "iam."+n, n+".verse", n+"xoxo", "just."+n, n+".unfiltered", "madeby."+n, n+".era", "lifeof."+n, n+".visuals"],
+    youtube: (n,w,s) => [n+" "+w, n+" Plays", n+" TV", "The "+n+" Show", n+" Gaming", n+" Studios", n+" Official", n+" Central", n+" Creates", n+" Live", n+" Clips", n+" Nation", "Its "+n, n+" Reacts", n+" World", n+" Hub", n+" Unboxed", n+" Highlights", n+" Media", n+" Quest", n+" Channel", n+" Productions", n+" Lab", n+" Zone", n+" Daily"],
+    tiktok: (n,w,s) => ["its"+n, n+".tok", n+" vibes", "hey"+n, n+" on beat", n+" trends", "the"+n+"show", n+"xoxo", n+".loops", n+" edits", "real"+n, n+" daily", n+"wave", "iam"+n, n+" motion", n+" remix", "its."+n+".", n+" energy", n+" glow", n+" clips", "official"+n, n+" flow", n+" pop", n+" spotlight", n+" mood"]
+  };
+
+  function toFancy(text, fontIndex) {
+    const map = fonts[fontIndex % fonts.length];
+    return [...text].map(ch => {
+      const upper = ch.toUpperCase();
+      const code = upper.charCodeAt(0);
+      return code >= 65 && code <= 90 ? map[code - 65] : ch;
+    }).join("");
+  }
+  function cleanName(value) {
+    let text = value.trim().replace(/\s+/g, " ");
+    if (removeEmoji.checked) {
+      try { text = text.replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}]/gu, ""); }
+      catch (_) { text = text.replace(/[★☆♡♥🔥⚡🎮👑✨💀💎🌟🚀]/g, ""); }
+    }
+    return text.trim();
+  }
+  function uniquePush(arr, value, seen) {
+    const v = value.replace(/\s+/g, " ").trim();
+    if (v && !seen.has(v.toLocaleLowerCase())) { seen.add(v.toLocaleLowerCase()); arr.push(v); }
+  }
+  function makeStyles(name, category, round) {
+    const list = [], seen = new Set();
+    const words = categoryWords[category];
+    const make = templates[category];
+    const sym = symbols;
+    const offset = round * 7;
+    const add = (v) => uniquePush(list, removeEmoji.checked ? v.replace(/[亗乂メ々ツ彡么〆★♛⚡『』乄ฬ۝•×ØΛ乛]/g, "").trim() : v, seen);
+    const variants = make(name, words[(offset + 2) % words.length], sym);
+    variants.forEach(add);
+    for (let i = 0; i < 7; i++) {
+      const w = words[(i * 3 + offset) % words.length];
+      const a = sym[(i * 2 + offset) % sym.length];
+      const b = sym[(i * 2 + 5 + offset) % sym.length];
+      add(toFancy(name, (i + round) % fonts.length));
+      add(a + toFancy(name, (i + round + 1) % fonts.length) + b);
+      add(name + " " + w);
+      add(w + " " + toFancy(name, (i + round + 2) % fonts.length));
+      add(a + name + " " + w + b);
+    }
+    let cursor = 0;
+    while (list.length < 50 && cursor < 3000) {
+      const w = words[(cursor * 7 + offset) % words.length];
+      const a = sym[(cursor * 5 + offset) % sym.length];
+      const b = sym[(cursor * 11 + 3 + offset) % sym.length];
+      const font = (cursor + round * 3) % fonts.length;
+      const patterns = [
+        toFancy(name, font) + " " + w,
+        w + " " + toFancy(name, font),
+        a + toFancy(name, font) + b,
+        name + "_" + w + (cursor % 99),
+        "x" + name + w,
+        w + "々" + name,
+        name + "." + w.toLowerCase(),
+        "The " + name + " " + w,
+        name + " " + w + (cursor % 10),
+        "『" + name + "』" + w
+      ];
+      add(patterns[cursor % patterns.length]);
+      cursor++;
+    }
+    // If a short input produces duplicate combinations, make the final entries distinct.
+    cursor = 1;
+    while (list.length < 50) { add(name + " " + words[cursor % words.length] + " " + cursor); cursor++; }
+    return list.slice(0, 50);
+  }
+  function showToast(message) {
+    const toast = $("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
+  }
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = text; area.setAttribute("readonly", "");
+        area.style.position = "fixed"; area.style.opacity = "0";
+        document.body.appendChild(area); area.select();
+        const ok = document.execCommand("copy");
+        area.remove();
+        if (!ok) throw new Error("copy failed");
+      }
+      showToast("Copied successfully!");
+    } catch (_) {
+      showToast("Copy was blocked by the browser. Try again on the published HTTPS site.");
+    }
+  }
+  function render(names) {
+    currentNames = names;
+    results.replaceChildren();
+    resultCount.textContent = names.length + " STYLES";
+    names.forEach((name, index) => {
+      const card = document.createElement("article");
+      card.className = "result-card";
+      const top = document.createElement("div");
+      top.className = "result-top";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox"; checkbox.className = "style-check";
+      checkbox.setAttribute("aria-label", "Select style " + (index + 1));
+      checkbox.dataset.styleIndex = String(index);
+      const nameEl = document.createElement("div");
+      nameEl.className = "result-name"; nameEl.textContent = name;
+      top.append(checkbox, nameEl);
+      const label = document.createElement("div");
+      label.className = "style-label";
+      label.textContent = selectedCategory + " style " + String(index + 1).padStart(2, "0");
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "copy-btn"; button.textContent = "COPY";
+      button.addEventListener("click", () => copyText(name));
+      card.append(top, label, button);
+      results.appendChild(card);
+    });
+    resultsPanel.classList.remove("hidden");
+  }
+  function generate(isRefresh) {
+    const name = cleanName(nameInput.value);
+    if (!name) {
+      nameInput.focus();
+      showToast("Enter your name first.");
+      return;
+    }
+    if (isRefresh) refreshRound++;
+    else refreshRound = 0;
+    render(makeStyles(name, selectedCategory, refreshRound));
+    resultsPanel.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  $("categories").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-category]");
+    if (!button) return;
+    selectedCategory = button.dataset.category;
+    document.querySelectorAll(".category").forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    if (!resultsPanel.classList.contains("hidden")) generate(false);
+  });
+  $("generateBtn").addEventListener("click", () => generate(false));
+  $("refreshBtn").addEventListener("click", () => generate(true));
+  nameInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") generate(false);
+  });
+  removeEmoji.addEventListener("change", () => {
+    if (!resultsPanel.classList.contains("hidden")) generate(false);
+  });
+  $("copySelected").addEventListener("click", () => {
+    const chosen = [...results.querySelectorAll(".style-check:checked")]
+      .map((checkbox) => currentNames[Number(checkbox.dataset.styleIndex)])
+      .filter(Boolean);
+    if (!chosen.length) {
+      showToast("Select at least one style first.");
+      return;
+    }
+    copyText(chosen.join("\n"));
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+{
+  "name": "prime-name-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PRIME Name Generator Android app",
+  "scripts": {
+    "build": "mkdir -p www && cp index.html style.css script.js www/"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
+  }
+}

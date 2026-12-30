@@ -2,153 +2,684 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070b14">
-  <meta name="description" content="PRIME Name Generator. Create stylish gaming and social media names.">
-  <title>PRIME Name Generator</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ads.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIME Name Generator</title>
+
+<style>
+:root {
+  --bg:#030712;
+  --panel:#0a1222;
+  --blue:#00e5ff;
+  --red:#ff304f;
+  --green:#00ef91;
+  --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header {
+  text-align:center;
+  padding:25px 12px;
+  border-bottom:1px solid #00e5ff55;
+  background:#050a16;
+}
+.logo {
+  color:var(--blue);
+  font-size:clamp(25px,6vw,35px);
+  font-weight:900;
+  text-shadow:0 0 12px #00e5ff88;
+  margin:0;
+}
+header p { color:#a9bed4;font-size:13px; }
+main { max-width:850px;margin:auto;padding:16px 12px 35px; }
+.panel {
+  background:linear-gradient(145deg,#0b1528,#070d19);
+  border:1px solid #00e5ff44;
+  border-radius:15px;
+  padding:17px;
+  margin-bottom:17px;
+}
+h2 { font-size:19px;margin:0 0 15px; }
+label { display:block;font-size:14px;margin:14px 0 8px; }
+input[type="text"],select {
+  width:100%;
+  padding:13px;
+  color:white;
+  background:#030916;
+  border:1px solid #29415e;
+  border-radius:9px;
+  font-size:15px;
+  outline:none;
+}
+input:focus,select:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 10px #00e5ff33;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+button { cursor:pointer;font-weight:bold; }
+button:active { transform:scale(.98); }
+.cat {
+  padding:12px 5px;
+  background:#101b2e;
+  color:white;
+  border:1px solid #29405c;
+  border-radius:9px;
+}
+.cat.active {
+  color:var(--blue);
+  border-color:var(--blue);
+  box-shadow:0 0 12px #00e5ff33;
+}
+.primary {
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#001019;
+  font-size:15px;
+  font-weight:900;
+  box-shadow:0 0 15px #00e5ff33;
+}
+.green-btn,.red-btn,.secondary {
+  border:0;
+  border-radius:8px;
+  padding:10px 12px;
+}
+.green-btn { background:var(--green);color:#00180c; }
+.red-btn { background:var(--red);color:white; }
+.secondary { background:#142238;color:white;border:1px solid #304661; }
+.options { display:flex;gap:8px;flex-wrap:wrap;margin:13px 0; }
+.muted { color:#a9bed4;font-size:13px;line-height:1.6; }
+.result-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.result-head h2 { margin:0; }
+#count { color:var(--blue);font-size:13px; }
+.name-row {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px;
+  margin-top:10px;
+  border:1px solid #203750;
+  border-radius:10px;
+  background:#050b17;
+}
+.name-row input[type="checkbox"] {
+  width:17px;height:17px;flex-shrink:0;
+  accent-color:var(--green);
+}
+.style-number { color:var(--blue);font-size:12px;min-width:20px; }
+.name-info { flex:1;min-width:0; }
+.generated-name { overflow-wrap:anywhere;font-size:15px; }
+.style-label { color:#91a6bf;font-size:11px;margin-top:5px; }
+.copy-one,.fav-one,.remove-one {
+  padding:7px 9px;
+  border-radius:7px;
+  background:transparent;
+  flex-shrink:0;
+}
+.copy-one { color:var(--blue);border:1px solid var(--blue); }
+.fav-one { color:var(--green);border:1px solid #00ef9166; }
+.remove-one { color:var(--red);border:1px solid #ff304f77; }
+.preview {
+  padding:20px 10px;
+  border:1px dashed #00e5ff88;
+  background:#030b17;
+  border-radius:10px;
+  text-align:center;
+  font-size:23px;
+  overflow-wrap:anywhere;
+}
+#extraPanel { color:#b8c9dc;font-size:14px;overflow-wrap:anywhere; }
+.extra-item {
+  padding:10px;
+  margin-top:8px;
+  border:1px solid #203750;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+#toast {
+  display:none;
+  position:fixed;
+  z-index:10;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:90%;
+  padding:12px 16px;
+  background:var(--green);
+  color:#00180c;
+  border-radius:9px;
+  font-weight:bold;
+}
+footer { text-align:center;color:#8295ad;padding:18px;font-size:12px; }
+@media(min-width:600px) {
+  .categories { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <button class="brand" data-screen="home" aria-label="Go home">
-      <span class="brand-icon">P</span>
-      <span>PRIME<span class="blue">GEN</span><small>NAME STUDIO</small></span>
-    </button>
-    <button id="menuBtn" class="menu-btn" aria-label="Open navigation">☰</button>
-  </header>
 
-  <div class="app-layout">
-    <aside id="sidebar" class="sidebar">
-      <div class="side-label">WORKSPACE</div>
-      <button class="nav-btn active" data-screen="home">⌂ <span>Home</span></button>
-      <button class="nav-btn" data-screen="studio">✦ <span>Style Studio</span></button>
-      <button class="nav-btn" data-screen="favorites">♡ <span>Favorites</span><span id="favCount" class="nav-count">0</span></button>
-      <button class="nav-btn" data-screen="history">◷ <span>History</span></button>
-      <div class="side-label">MORE</div>
-      <button class="nav-btn" data-screen="about">ⓘ <span>About</span></button>
-      <button class="nav-btn" data-screen="settings">⚙ <span>Settings</span></button>
-      <div class="sidebar-bottom">
-        <div class="status-dot"></div>
-        <div><strong>PRIME STUDIO</strong><small>Free edition</small></div>
-      </div>
-    </aside>
+<header>
+  <h1 class="logo">PRIME NAME GENERATOR</h1>
+  <p>20 unique styles for your identity</p>
+</header>
 
-    <main class="main-content">
-      <section class="screen active" id="screen-home">
-        <div class="hero">
-          <div class="eyebrow"><span class="live-dot"></span> YOUR NAME. YOUR STYLE.</div>
-          <h1>Make your name<br><span class="gradient-text">LEGENDARY.</span></h1>
-          <p>Create stylish names for gaming and your social profiles in seconds.</p>
-          <div class="hero-tags"><span>✦ 100 style variations</span><span>◈ 4 categories</span><span>✓ Free to use</span></div>
-        </div>
+<main>
+<section class="panel">
+  <h2>Create Your Name</h2>
 
-        <div class="panel generator-panel">
-          <div class="section-heading">
-            <div><span class="step">01</span><h2>Build your name</h2></div>
-            <span class="mini-label">NAME GENERATOR</span>
-          </div>
-          <label for="nameInput">YOUR NAME OR WORD</label>
-          <div class="input-wrap">
-            <span class="input-symbol">✎</span>
-            <input id="nameInput" maxlength="24" placeholder="e.g. Prime, Shadow, King" autocomplete="off">
-            <button id="clearName" class="clear-btn" aria-label="Clear name">×</button>
-          </div>
+  <label for="nameInput">1. Enter your name first</label>
+  <input id="nameInput" type="text" maxlength="30"
+  placeholder="Example: Prime">
 
-          <div class="options-row">
-            <label class="check-line">
-              <input id="removeEmoji" type="checkbox" checked>
-              <span class="fake-check"></span>
-              <span>Remove emojis & symbols</span>
-            </label>
-            <span class="small-muted">Up to 24 characters</span>
-          </div>
-
-          <div class="section-heading category-heading">
-            <div><span class="step">02</span><h2>Choose a category</h2></div>
-          </div>
-          <div class="category-grid">
-            <button class="category-card selected" data-category="gaming"><span class="category-icon">⚔</span><strong>Gaming</strong><small>Cool & bold</small></button>
-            <button class="category-card" data-category="tiktok"><span class="category-icon">♪</span><strong>TikTok</strong><small>Trendy vibes</small></button>
-            <button class="category-card" data-category="youtube"><span class="category-icon">▶</span><strong>YouTube</strong><small>Creator style</small></button>
-            <button class="category-card" data-category="instagram"><span class="category-icon">◎</span><strong>Instagram</strong><small>Clean & stylish</small></button>
-          </div>
-          <button id="generateBtn" class="primary-btn">Generate my styles <span>↗</span></button>
-          <p class="privacy-note">Your saved names stay in this browser on your device.</p>
-        </div>
-
-        <div class="ad-slot" id="homeAd"><span>AD SPACE</span><small>Optional advertisement area</small></div>
-
-        <div class="results-section">
-          <div class="results-title">
-            <div><span class="eyebrow">YOUR COLLECTION</span><h2>Made for your style</h2></div>
-            <span id="resultCount" class="result-pill">15 STYLES</span>
-          </div>
-          <div id="results" class="results-grid">
-            <div class="empty-state"><div class="empty-icon">✦</div><h3>Your next name starts here</h3><p>Enter a name above and tap Generate.</p></div>
-          </div>
-          <button id="showMoreBtn" class="secondary-btn hidden">Show more styles</button>
-        </div>
-      </section>
-
-      <section class="screen" id="screen-studio">
-        <div class="page-heading"><span class="eyebrow">CREATIVE WORKSPACE</span><h1>Style <span class="gradient-text">Studio</span></h1><p>Pick a category and explore 15 featured styles at a time.</p></div>
-        <div class="panel">
-          <label for="studioInput">NAME TO STYLE</label>
-          <div class="input-wrap"><input id="studioInput" maxlength="24" placeholder="Enter your name"><button id="studioGenerate" class="inline-btn">Generate</button></div>
-          <div class="studio-tabs">
-            <button class="studio-tab active" data-category="gaming">Gaming</button>
-            <button class="studio-tab" data-category="tiktok">TikTok</button>
-            <button class="studio-tab" data-category="youtube">YouTube</button>
-            <button class="studio-tab" data-category="instagram">Instagram</button>
-          </div>
-        </div>
-        <div id="studioResults" class="results-grid"></div>
-      </section>
-
-      <section class="screen" id="screen-favorites">
-        <div class="page-heading"><span class="eyebrow">YOUR PERSONAL COLLECTION</span><h1>Your <span class="gradient-text">Favorites</span></h1><p>The names you saved for later.</p></div>
-        <div id="favoritesResults" class="results-grid"></div>
-      </section>
-
-      <section class="screen" id="screen-history">
-        <div class="page-heading"><span class="eyebrow">RECENT ACTIVITY</span><h1>Name <span class="gradient-text">History</span></h1><p>Your recent generated names on this device.</p></div>
-        <button id="clearHistory" class="secondary-btn">Clear history</button>
-        <div id="historyResults" class="results-grid"></div>
-      </section>
-
-      <section class="screen" id="screen-about">
-        <div class="page-heading"><span class="eyebrow">THE IDEA BEHIND PRIME</span><h1>Built for your <span class="gradient-text">identity.</span></h1><p>A simple name styling studio made for gamers and creators.</p></div>
-        <div class="info-grid">
-          <article class="panel info-card"><span>✦</span><h3>Creative styles</h3><p>Explore different text appearances and decorative name designs.</p></article>
-          <article class="panel info-card"><span>◈</span><h3>Made for mobile</h3><p>A responsive interface designed to work on phones and computers.</p></article>
-          <article class="panel info-card"><span>♡</span><h3>Your saved names</h3><p>Favorites and history are stored locally in your browser.</p></article>
-          <article class="panel info-card"><span>✓</span><h3>Free to use</h3><p>No account or payment is required for the current version.</p></article>
-        </div>
-        <div class="panel"><h2>Important to know</h2><p class="muted-copy">Some Unicode characters may appear differently on different devices or may not be accepted by every game or platform. Always check the platform's naming rules.</p></div>
-      </section>
-
-      <section class="screen" id="screen-settings">
-        <div class="page-heading"><span class="eyebrow">MAKE IT YOURS</span><h1>App <span class="gradient-text">Settings</span></h1><p>Manage your local preferences and saved data.</p></div>
-        <div class="panel settings-card">
-          <div class="setting-row"><div><strong>Remove emojis by default</strong><p>Start with plain text styles selected.</p></div><input id="settingsRemoveEmoji" type="checkbox" checked></div>
-          <div class="setting-row"><div><strong>Clear saved favorites</strong><p>Remove all names saved in Favorites.</p></div><button id="clearFavorites" class="danger-btn">Clear</button></div>
-          <div class="setting-row"><div><strong>Reset local data</strong><p>Clear your favorites and generation history.</p></div><button id="resetData" class="danger-btn">Reset</button></div>
-        </div>
-        <p class="muted-copy">This version does not have account login, cloud sync or paid VIP features yet.</p>
-      </section>
-
-      <footer class="footer"><span>PRIME<span class="blue">GEN</span></span><span>Made to stand out.</span><span>© 2026 PRIME Studio</span></footer>
-    </main>
+  <label>2. Select ONE category</label>
+  <div class="categories">
+    <button class="cat active" data-cat="gaming">Gaming</button>
+    <button class="cat" data-cat="sports">Sports</button>
+    <button class="cat" data-cat="instagram">Instagram</button>
+    <button class="cat" data-cat="youtube">YouTube</button>
+    <button class="cat" data-cat="tiktok">TikTok</button>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card"><div class="modal-symbol">✦</div><h2 id="modalTitle">PRIME Studio</h2><p id="modalMessage"></p><div class="modal-actions"><button id="modalCancel" class="secondary-btn">Cancel</button><button id="modalConfirm" class="primary-btn">Confirm</button></div></div>
+  <label for="styleSelect">3. Font style</label>
+  <select id="styleSelect">
+    <option value="all">All 20 styles</option>
+    <option value="fancy">Fancy fonts</option>
+    <option value="bold">Bold fonts</option>
+    <option value="clean">Clean fonts</option>
+  </select>
+
+  <label class="muted">
+    <input type="checkbox" id="removeEmoji">
+    Remove emojis and extra symbols
+  </label>
+
+  <button class="primary" id="generateBtn">GENERATE 20 STYLES</button>
+  <p class="muted">Enter a name and choose a category to get your suggestions.</p>
+</section>
+
+<section class="panel">
+  <div class="result-head">
+    <h2 id="listTitle">Your Styles</h2>
+    <span id="count">0 / 20</span>
   </div>
 
-  <script src="ads.js"></script>
-  <script src="script.js"></script>
+  <div class="options">
+    <button class="green-btn" id="copySelected">Copy Selected</button>
+    <button class="secondary" id="selectAll">Select All</button>
+    <button class="red-btn" id="clearSelected">Clear Selection</button>
+    <button class="secondary" id="copyAll">Copy All</button>
+  </div>
+
+  <div id="stylesList">
+    <p class="muted">Your 20 styles will appear here after you enter a name.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Name Preview</h2>
+  <div class="preview" id="previewText">Your name preview</div>
+  <button class="green-btn" id="copyPreview" style="margin-top:12px">Copy Preview</button>
+</section>
+
+<section class="panel">
+  <h2>Your Toolkit</h2>
+  <div class="options">
+    <button class="secondary" id="favoritesBtn">Favorites</button>
+    <button class="secondary" id="historyBtn">History</button>
+    <button class="secondary" id="aboutBtn">About</button>
+  </div>
+  <div id="extraPanel"></div>
+</section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>PRIME Name Generator</footer>
+
+<script>
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+const nameInput = $("nameInput");
+const stylesList = $("stylesList");
+const preview = $("previewText");
+const extraPanel = $("extraPanel");
+
+let category = "gaming";
+let generated = [];
+let favorites = load("prime_favorites");
+let history = load("prime_history");
+let toastTimer;
+
+function load(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+
+function notify(message) {
+  $("toast").textContent = message;
+  $("toast").style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    $("toast").style.display = "none";
+  }, 2200);
+}
+
+function baseName() {
+  return nameInput.value.trim().replace(/\s+/g, " ").slice(0,30);
+}
+
+const fontMaps = [
+  {name:"Classic",map:{}},
+  {name:"Bold",map:{a:"𝐚",b:"𝐛",c:"𝐜",d:"𝐝",e:"𝐞",f:"𝐟",g:"𝐠",h:"𝐡",i:"𝐢",j:"𝐣",k:"𝐤",l:"𝐥",m:"𝐦",n:"𝐧",o:"𝐨",p:"𝐩",q:"𝐪",r:"𝐫",s:"𝐬",t:"𝐭",u:"𝐮",v:"𝐯",w:"𝐰",x:"𝐱",y:"𝐲",z:"𝐳"}},
+  {name:"Italic",map:{a:"𝑎",b:"𝑏",c:"𝑐",d:"𝑑",e:"𝑒",f:"𝑓",g:"𝑔",h:"ℎ",i:"𝑖",j:"𝑗",k:"𝑘",l:"𝑙",m:"𝑚",n:"𝑛",o:"𝑜",p:"𝑝",q:"𝑞",r:"𝑟",s:"𝑠",t:"𝑡",u:"𝑢",v:"𝑣",w:"𝑤",x:"𝑥",y:"𝑦",z:"𝑧"}},
+  {name:"Bold Italic",map:{a:"𝒂",b:"𝒃",c:"𝒄",d:"𝒅",e:"𝒆",f:"𝒇",g:"𝒈",h:"𝒉",i:"𝒊",j:"𝒋",k:"𝒌",l:"𝒍",m:"𝒎",n:"𝒏",o:"𝒐",p:"𝒑",q:"𝒒",r:"𝒓",s:"𝒔",t:"𝒕",u:"𝒖",v:"𝒗",w:"𝒘",x:"𝒙",y:"𝒚",z:"𝒛"}},
+  {name:"Script",map:{a:"𝒶",b:"𝒷",c:"𝒸",d:"𝒹",e:"ℯ",f:"𝒻",g:"ℊ",h:"𝒽",i:"𝒾",j:"𝒿",k:"𝓀",l:"𝓁",m:"𝓂",n:"𝓃",o:"ℴ",p:"𝓅",q:"𝓆",r:"𝓇",s:"𝓈",t:"𝓉",u:"𝓊",v:"𝓋",w:"𝓌",x:"𝓍",y:"𝓎",z:"𝓏"}},
+  {name:"Double Struck",map:{a:"𝕒",b:"𝕓",c:"𝕔",d:"𝕕",e:"𝕖",f:"𝕗",g:"𝕘",h:"𝕙",i:"𝕚",j:"𝕛",k:"𝕜",l:"𝕝",m:"𝕞",n:"𝕟",o:"𝕠",p:"𝕡",q:"𝕢",r:"𝕣",s:"𝕤",t:"𝕥",u:"𝕦",v:"𝕧",w:"𝕨",x:"𝕩",y:"𝕪",z:"𝕫"}},
+  {name:"Monospace",map:{a:"𝚊",b:"𝚋",c:"𝚌",d:"𝚍",e:"𝚎",f:"𝚏",g:"𝚐",h:"𝚑",i:"𝚒",j:"𝚓",k:"𝚔",l:"𝚕",m:"𝚖",n:"𝚗",o:"𝚘",p:"𝚙",q:"𝚚",r:"𝚛",s:"𝚜",t:"𝚝",u:"𝚞",v:"𝚟",w:"𝚠",x:"𝚡",y:"𝚢",z:"𝚣"}},
+  {name:"Small Caps",map:{a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ꜰ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"ꜱ",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"}},
+  {name:"Circled",map:{a:"ⓐ",b:"ⓑ",c:"ⓒ",d:"ⓓ",e:"ⓔ",f:"ⓕ",g:"ⓖ",h:"ⓗ",i:"ⓘ",j:"ⓙ",k:"ⓚ",l:"ⓛ",m:"ⓜ",n:"ⓝ",o:"ⓞ",p:"ⓟ",q:"ⓠ",r:"ⓡ",s:"ⓢ",t:"ⓣ",u:"ⓤ",v:"ⓥ",w:"ⓦ",x:"ⓧ",y:"ⓨ",z:"ⓩ"}},
+  {name:"Fullwidth",map:{a:"ａ",b:"ｂ",c:"ｃ",d:"ｄ",e:"ｅ",f:"ｆ",g:"ｇ",h:"ｈ",i:"ｉ",j:"ｊ",k:"ｋ",l:"ｌ",m:"ｍ",n:"ｎ",o:"ｏ",p:"ｐ",q:"ｑ",r:"ｒ",s:"ｓ",t:"ｔ",u:"ｕ",v:"ｖ",w:"ｗ",x:"ｘ",y:"ｙ",z:"ｚ"}},
+  {name:"Superscript",map:{a:"ᵃ",b:"ᵇ",c:"ᶜ",d:"ᵈ",e:"ᵉ",f:"ᶠ",g:"ᵍ",h:"ʰ",i:"ⁱ",j:"ʲ",k:"ᵏ",l:"ˡ",m:"ᵐ",n:"ⁿ",o:"ᵒ",p:"ᵖ",r:"ʳ",s:"ˢ",t:"ᵗ",u:"ᵘ",v:"ᵛ",w:"ʷ",x:"ˣ",y:"ʸ",z:"ᶻ"}}
+];
+
+const categoryStyles = {
+  gaming: [
+    ["亗 {x} 亗","Warrior"],
+    ["乂{x}乂","Battle"],
+    ["꧁{x}꧂","Elite"],
+    ["『{x}』","Pro"],
+    ["{x}メ","Anime"],
+    ["{x}々","Ninja"],
+    ["ツ{x}ツ","Gamer"],
+    ["{x}YT","Creator"],
+    ["OP {x}","Champion"],
+    ["{x} X","Extreme"],
+    ["亗{x}","Legend"],
+    ["{x}々OP","Power"],
+    ["彡{x}彡","Strike"],
+    ["『OP』{x}","Squad"],
+    ["{x}.exe","Digital"],
+    ["Xx_{x}_xX","Classic"],
+    ["{x} Gaming","Gaming"],
+    ["{x} 亗 Pro","Ranked"],
+    ["VØID {x}","Void"],
+    ["乂 OP {x}","Boss"]
+  ],
+  sports: [
+    ["{x} FC","Football"],
+    ["{x} United","Club"],
+    ["Team {x}","Team"],
+    ["{x} MVP","MVP"],
+    ["Captain {x}","Captain"],
+    ["{x} Striker","Striker"],
+    ["{x} Athletics","Athlete"],
+    ["{x} Champion","Champion"],
+    ["The {x} XI","Starting XI"],
+    ["{x} Legends","Legends"],
+    ["{x} All Stars","All Stars"],
+    ["{x} Racer","Racing"],
+    ["{x} Goal Machine","Goal scorer"],
+    ["{x} Powerplay","Cricket"],
+    ["{x} Sports","Sports"],
+    ["{x} Pro League","League"],
+    ["{x} Thunder","Power"],
+    ["{x} Victory","Victory"],
+    ["{x} Warriors","Warriors"],
+    ["{x} Elite","Elite"]
+  ],
+  instagram: [
+    ["@{x}","Username"],
+    ["its.{x}","Creator"],
+    ["the.{x}","Personal"],
+    ["{x}.official","Official"],
+    ["hey.{x}","Friendly"],
+    ["{x}.vibes","Vibes"],
+    ["real.{x}","Real"],
+    ["i.am.{x}","Identity"],
+    ["{x}.daily","Daily"],
+    ["only.{x}","Unique"],
+    ["{x}.world","World"],
+    ["xo.{x}","Aesthetic"],
+    ["{x}.diary","Diary"],
+    ["{x}.gram","Instagram"],
+    ["thisis.{x}","Personal"],
+    ["{x}.studio","Creative"],
+    ["{x}_here","Simple"],
+    ["not.{x}","Mystery"],
+    ["{x}.aura","Aura"],
+    ["{x}.editz","Edits"]
+  ],
+  youtube: [
+    ["{x} TV","Channel"],
+    ["{x} Plays","Gaming"],
+    ["{x} Studio","Creator"],
+    ["Official {x}","Official"],
+    ["{x} Productions","Production"],
+    ["The {x} Show","Show"],
+    ["{x} World","World"],
+    ["{x} Central","Central"],
+    ["{x} Network","Network"],
+    ["{x} Live","Live"],
+    ["{x} Zone","Zone"],
+    ["{x} Media","Media"],
+    ["{x} Originals","Originals"],
+    ["{x} Hub","Hub"],
+    ["{x} Vision","Vision"],
+    ["{x} Unlimited","Unlimited"],
+    ["{x} Shorts","Shorts"],
+    ["{x} Nation","Nation"],
+    ["{x} Xtreme","Extreme"],
+    ["{x} Creators","Creators"]
+  ],
+  tiktok: [
+    ["its{x}","Creator"],
+    ["{x}.tok","TikTok"],
+    ["hey{x}","Friendly"],
+    ["real{x}","Real"],
+    ["{x}vibes","Vibes"],
+    ["only{x}","Unique"],
+    ["itz_{x}","Trendy"],
+    ["{x}.era","Era"],
+    ["not{x}","Mystery"],
+    ["xo{x}","Aesthetic"],
+    ["{x}daily","Daily"],
+    ["the{x}","Personal"],
+    ["{x}core","Core"],
+    ["iix{x}","Modern"],
+    ["{x}wave","Wave"],
+    ["{x}glow","Glow"],
+    ["its.{x}","Clean"],
+    ["{x}clips","Clips"],
+    ["{x}motion","Motion"],
+    ["{x}world","World"]
+  ]
+};
+
+function applyFont(text, map) {
+  return Array.from(text).map(char => {
+    const lower = char.toLowerCase();
+    const mapped = map[lower];
+    if (!mapped) return char;
+    return char === char.toUpperCase() && char !== char.toLowerCase()
+      ? mapped.toUpperCase() : mapped;
+  }).join("");
+}
+
+function makeStyles() {
+  const base = baseName();
+  if (!base) {
+    generated = [];
+    render();
+    preview.textContent = "Enter your name first";
+    notify("Pehle apna naam likho");
+    nameInput.focus();
+    return;
+  }
+
+  const mode = $("styleSelect").value;
+  const list = categoryStyles[category];
+  const mapOffset = {all:0,fancy:3,bold:1,clean:0}[mode] || 0;
+
+  generated = list.map((item, index) => {
+    const template = item[0];
+    const font = fontMaps[(index + mapOffset) % fontMaps.length];
+    let result = template.replaceAll("{x}", base);
+    if (mode === "fancy" || mode === "bold") {
+      result = applyFont(result, font.map);
+    } else if (mode === "clean") {
+      result = result.replace(/[亗乂꧁꧂『』メ々ツ彡Ø]/g, "");
+    } else if (index >= 5) {
+      result = applyFont(result, font.map);
+    }
+
+    if ($("removeEmoji").checked) {
+      result = result.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "");
+    }
+
+    return {
+      name: result,
+      style: font.name + " · " + item[1]
+    };
+  });
+
+  history.unshift({
+    name: base,
+    category: category,
+    time: new Date().toLocaleString()
+  });
+  history = history.slice(0,50);
+  save("prime_history",history);
+
+  $("listTitle").textContent = category[0].toUpperCase() + category.slice(1) + " Styles";
+  render();
+  notify("20 styles ready!");
+}
+
+function render() {
+  stylesList.replaceChildren();
+  $("count").textContent = generated.length + " / 20";
+
+  if (!generated.length) {
+    const message = document.createElement("p");
+    message.className = "muted";
+    message.textContent = "Enter your name and press Generate to see 20 styles.";
+    stylesList.appendChild(message);
+    return;
+  }
+
+  generated.forEach((item,index) => {
+    const row = document.createElement("div");
+    row.className = "name-row";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "name-check";
+    checkbox.setAttribute("aria-label","Select style " + (index+1));
+
+    const number = document.createElement("span");
+    number.className = "style-number";
+    number.textContent = String(index+1).padStart(2,"0");
+
+    const info = document.createElement("div");
+    info.className = "name-info";
+
+    const name = document.createElement("div");
+    name.className = "generated-name";
+    name.textContent = item.name;
+
+    const style = document.createElement("div");
+    style.className = "style-label";
+    style.textContent = item.style;
+
+    info.append(name,style);
+
+    const copy = document.createElement("button");
+    copy.className = "copy-one";
+    copy.textContent = "Copy";
+    copy.addEventListener("click",() => copyText(item.name));
+
+    const fav = document.createElement("button");
+    fav.className = "fav-one";
+    fav.textContent = favorites.includes(item.name) ? "♥" : "♡";
+    fav.setAttribute("aria-label","Toggle favorite");
+    fav.addEventListener("click",() => {
+      if (favorites.includes(item.name)) {
+        favorites = favorites.filter(n => n !== item.name);
+        notify("Favorite removed");
+      } else {
+        favorites.unshift(item.name);
+        notify("Favorite saved");
+      }
+      save("prime_favorites",favorites);
+      render();
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "remove-one";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label","Remove this style");
+    remove.addEventListener("click",() => {
+      generated.splice(index,1);
+      render();
+      notify("Style removed");
+    });
+
+    row.append(checkbox,number,info,copy,fav,remove);
+    stylesList.appendChild(row);
+  });
+
+  preview.textContent = generated[0]?.name || baseName() || "Your name preview";
+}
+
+async function copyText(text) {
+  if (!text) {
+    notify("Nothing to copy");
+    return;
+  }
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.position = "fixed";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      const success = document.execCommand("copy");
+      field.remove();
+      if (!success) throw new Error("Copy failed");
+    }
+    notify("Copied successfully!");
+  } catch {
+    notify("Copy failed. Try selecting the text manually.");
+  }
+}
+
+function selectedNames() {
+  return [...stylesList.querySelectorAll(".name-check:checked")]
+    .map(box => box.closest(".name-row")
+      .querySelector(".generated-name").textContent);
+}
+
+$("generateBtn").addEventListener("click",makeStyles);
+
+$("styleSelect").addEventListener("change",() => {
+  if (baseName()) makeStyles();
+});
+
+$("removeEmoji").addEventListener("change",() => {
+  if (baseName()) makeStyles();
+});
+
+nameInput.addEventListener("input",() => {
+  if (!baseName()) {
+    generated = [];
+    render();
+    preview.textContent = "Enter your name first";
+    $("listTitle").textContent = "Your Styles";
+  }
+});
+
+document.querySelectorAll(".cat").forEach(button => {
+  button.addEventListener("click",() => {
+    category = button.dataset.cat;
+    document.querySelectorAll(".cat").forEach(btn => {
+      btn.classList.toggle("active",btn === button);
+    });
+    if (baseName()) makeStyles();
+    else {
+      generated = [];
+      render();
+      preview.textContent = "Enter your name first";
+    }
+  });
+});
+
+$("selectAll").addEventListener("click",() => {
+  stylesList.querySelectorAll(".name-check").forEach(box => box.checked = true);
+});
+
+$("clearSelected").addEventListener("click",() => {
+  stylesList.querySelectorAll(".name-check").forEach(box => box.checked = false);
+});
+
+$("copySelected").addEventListener("click",() => {
+  const names = selectedNames();
+  if (!names.length) return notify("Select at least one style");
+  copyText(names.join("\n"));
+});
+
+$("copyAll").addEventListener("click",() => {
+  if (!generated.length) return notify("Enter a name first");
+  copyText(generated.map(item => item.name).join("\n"));
+});
+
+$("copyPreview").addEventListener("click",() => copyText(preview.textContent));
+
+function showExtra(items,emptyMessage) {
+  extraPanel.replaceChildren();
+  if (!items.length) {
+    extraPanel.textContent = emptyMessage;
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "extra-item";
+    const text = document.createElement("span");
+    text.textContent = typeof item === "string"
+      ? item : item.name + " · " + item.category;
+    row.appendChild(text);
+    extraPanel.appendChild(row);
+  });
+}
+
+$("favoritesBtn").addEventListener("click",() => {
+  showExtra(favorites,"No favorites saved yet.");
+});
+
+$("historyBtn").addEventListener("click",() => {
+  showExtra(history,"Your history will appear here.");
+});
+
+$("aboutBtn").addEventListener("click",() => {
+  extraPanel.textContent =
+    "Create 20 different styles for Gaming, Sports, Instagram, YouTube and TikTok. Enter your name first, select one category, then generate. Select multiple styles to copy them together.";
+});
+
+render();
+})();
+</script>
 </body>
 </html>
+ 

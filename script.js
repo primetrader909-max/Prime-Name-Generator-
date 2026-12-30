@@ -1,335 +1,520 @@
+/* PRIME NAME GENERATOR
+   Complete script.js replacement
+   Existing HTML and CSS design ko preserve karein.
+*/
 
-"use strict";
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
 
-const nameInput = document.getElementById("nameInput");
-const removeEmoji = document.getElementById("removeEmoji");
-const generateBtn = document.getElementById("generateBtn");
-const stylesList = document.getElementById("stylesList");
-const listTitle = document.getElementById("listTitle");
-const count = document.getElementById("count");
-const previewText = document.getElementById("previewText");
-const toast = document.getElementById("toast");
+  const $ = id => document.getElementById(id);
 
-let activeCat = "gaming";
-let generatedNames = [];
-let selectedNames = new Set();
+  const categories = {
+    gaming: {
+      title: "Gaming Style Names",
+      names: [
+        "亗 {n} 亗", "꧁༒ {n} ༒꧂", "乂 {n} 乂",
+        "『{n}』", "{n} OP", "{n} Gaming",
+        "{n} Plays", "{n} Clutch", "{n} Legend",
+        "{n} Sniper", "Pro {n}", "Dark {n}",
+        "{n} Killer", "{n} YT", "Its {n}",
+        "{n} FF", "{n} BGMI", "{n} PUBG",
+        "{n} Ghost", "{n} Shadow", "{n} X",
+        "么{n}么", "{n} OnTop", "{n} Elite",
+        "The {n} Gamer", "{n} Warrior",
+        "{n} Hunter", "{n} King", "{n} V2",
+        "亗 {n} OP", "乂Pro {n}乂"
+      ]
+    },
 
-const templates = {
-  gaming: [
-    "亗{n}亗", "乂{n}乂", "『{n}』", "꧁{n}꧂",
-    "{n}OP", "{n}Clutch", "Dark{n}", "Ghost{n}",
-    "Pro{n}", "{n}Slayer", "{n}Sniper", "{n}Legend",
-    "{n}Gaming", "{n}Plays", "King{n}", "x{n}x",
-    "{n}Reaper", "{n}Phantom", "Its{n}", "Real{n}",
-    "{n}Ace", "NoMercy{n}", "{n}Destroyer",
-    "Elite{n}", "{n}OnTop", "Savage{n}",
-    "{n}Warrior", "Alpha{n}", "{n}Hunter", "Venom{n}"
-  ],
+    youtube: {
+      title: "YouTube Channel Names",
+      names: [
+        "{n} Gaming", "{n} Official", "{n} TV",
+        "{n} Studios", "{n} Plays", "{n} Shorts",
+        "{n} Live", "The {n} Show", "{n} World",
+        "{n} Channel", "{n} Central", "{n} Hub",
+        "{n} Productions", "{n} Clips", "{n} Nation",
+        "Real {n}", "{n} Network", "{n} Zone",
+        "{n} Originals", "{n} Daily", "Its {n} TV",
+        "{n} Unfiltered", "{n} Universe", "{n} Studio",
+        "{n} Spotlight", "{n} Reloaded", "Meet {n}",
+        "The Real {n}", "{n} Vlogs", "{n} Creator",
+        "{n} Entertainment"
+      ]
+    },
 
-  tiktok: [
-    "its.{n}", "{n}.xo", "hey.{n}", "{n}.vibes",
-    "not.{n}", "{n}._", "whois.{n}", "im.{n}",
-    "{n}.luv", "{n}.era", "only.{n}", "{n}.444",
-    "itz.{n}", "{n}.priv", "real.{n}", "{n}.jpg",
-    "callme.{n}", "{n}.szn", "{n}xoxo", "ur.{n}",
-    "{n}.wrld", "{n}.daily", "just.{n}", "{n}.tok",
-    "{n}.core", "{n}.angel", "{n}.mood", "luv.{n}",
-    "{n}.online", "the.{n}", "{n}.star", "{n}.edit"
-  ],
+    tiktok: {
+      title: "TikTok Creator Names",
+      names: [
+        "its{n}", "hey{n}", "the{n}", "{n}.xo",
+        "{n}vibes", "{n}tok", "{n}daily",
+        "{n}edits", "real.{n}", "{n}.era",
+        "only{n}", "{n}glow", "{n}verse",
+        "{n}clips", "not{n}", "{n}mood",
+        "ur{n}", "{n}world", "{n}trend",
+        "{n}aura", "just{n}", "{n}.live",
+        "whois{n}", "{n}diary", "{n}wave",
+        "itsme{n}", "{n}official", "{n}creator",
+        "{n}studio", "the.real.{n}", "{n}vibes"
+      ]
+    },
 
-  youtube: [
-    "{n} Gaming", "{n} Plays", "{n} Shorts",
-    "{n} Vlogs", "{n} Studios", "{n} Productions",
-    "The {n} Show", "{n} Entertainment", "{n} Live",
-    "{n} Official", "{n} TV", "{n} Creates",
-    "{n} Adventures", "{n} Reacts", "{n} Tutorials",
-    "{n} Highlights", "{n} Universe", "Daily {n}",
-    "Team {n}", "{n} Central", "{n} Media",
-    "{n} World", "{n} Channel", "{n} Zone",
-    "TheReal{n}", "{n} Unfiltered", "{n} Network",
-    "{n} Reviews", "{n} Studio", "{n} Spotlight"
-  ],
+    instagram: {
+      title: "Instagram Username Ideas",
+      names: [
+        "its.{n}", "the.{n}", "{n}.jpg",
+        "{n}.diary", "{n}.vibes", "{n}.xo",
+        "hey.{n}", "real.{n}", "{n}.visuals",
+        "{n}.daily", "{n}.aesthetic", "{n}.era",
+        "{n}.lens", "{n}.moments", "{n}.muse",
+        "by.{n}", "{n}.world", "{n}.glow",
+        "{n}.life", "{n}.archive", "just.{n}",
+        "{n}.verse", "{n}.frames", "{n}.studio",
+        "iam.{n}", "{n}.notes", "{n}.space",
+        "only.{n}", "{n}.official", "itsme.{n}",
+        "{n}.gallery"
+      ]
+    },
 
-  instagram: [
-    "its.{n}", "{n}.jpg", "{n}.diary", "the.{n}",
-    "{n}.archive", "{n}.aesthetic", "real.{n}",
-    "{n}.vibes", "{n}.daily", "hey.{n}", "im.{n}",
-    "{n}.era", "{n}.world", "{n}.studio", "by.{n}",
-    "{n}.frames", "{n}.mood", "{n}.visuals",
-    "only.{n}", "{n}.online", "{n}.here",
-    "lifeof.{n}", "{n}.notes", "{n}.gallery",
-    "{n}.jpgx", "{n}.stories", "{n}.space",
-    "{n}.diaries", "madeby.{n}", "{n}.lens"
-  ]
-};
+    video: {
+      title: "Video Creator Names",
+      names: [
+        "{n} Edits", "{n} Productions", "{n} Visuals",
+        "{n} Motion", "{n} Films", "{n} Studio",
+        "{n} Reels", "{n} Creator", "{n} Media",
+        "{n} Effects", "{n} Clips", "{n} Frames",
+        "{n} Cinematic", "{n} Cut", "{n} Montage",
+        "Made by {n}", "Edited by {n}", "{n} Works",
+        "{n} Motion FX", "{n} Creative",
+        "{n} Video Lab", "{n} Scene",
+        "{n} Highlights", "{n} Premiere",
+        "{n} Productions HQ", "{n} Visual Lab",
+        "{n} Reels Studio", "{n} Film House",
+        "The {n} Edit", "{n} Media House",
+        "{n} Short Films"
+      ]
+    },
 
-const fancyMaps = [
-  {
-    a:"𝒶",b:"𝒷",c:"𝒸",d:"𝒹",e:"ℯ",f:"𝒻",g:"ℊ",
-    h:"𝒽",i:"𝒾",j:"𝒿",k:"𝓀",l:"𝓁",m:"𝓂",n:"𝓃",
-    o:"ℴ",p:"𝓅",q:"𝓆",r:"𝓇",s:"𝓈",t:"𝓉",u:"𝓊",
-    v:"𝓋",w:"𝓌",x:"𝓍",y:"𝓎",z:"𝓏"
-  },
-  {
-    a:"𝕒",b:"𝕓",c:"𝕔",d:"𝕕",e:"𝕖",f:"𝕗",g:"𝕘",
-    h:"𝕙",i:"𝕚",j:"𝕛",k:"𝕜",l:"𝕝",m:"𝕞",n:"𝕟",
-    o:"𝕠",p:"𝕡",q:"𝕢",r:"𝕣",s:"𝕤",t:"𝕥",u:"𝕦",
-    v:"𝕧",w:"𝕨",x:"𝕩",y:"𝕪",z:"𝕫"
-  }
-];
-
-function cleanName(value) {
-  let result = String(value);
-
-  if (removeEmoji && removeEmoji.checked) {
-    result = result.replace(
-      /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F\u200D\u20E3]/gu,
-      ""
-    );
-  }
-
-  return result.trim();
-}
-
-function getBaseName() {
-  return cleanName(nameInput?.value || "") || "Prime";
-}
-
-function makeFancy(text, map) {
-  return [...text].map(char => {
-    return map[char.toLowerCase()] || char;
-  }).join("");
-}
-
-function showToast(message) {
-  if (!toast) return;
-
-  toast.textContent = message;
-  toast.style.display = "block";
-
-  clearTimeout(showToast.timer);
-
-  showToast.timer = setTimeout(() => {
-    toast.style.display = "none";
-  }, 2200);
-}
-
-function generateNames() {
-  const base = getBaseName();
-  const patterns = templates[activeCat] || templates.gaming;
-
-  generatedNames = [];
-
-  patterns.forEach((pattern, index) => {
-    const name = cleanName(pattern.replace(/\{n\}/g, base));
-
-    if (name) generatedNames.push(name);
-
-    if (index < fancyMaps.length) {
-      const fancy = cleanName(makeFancy(name, fancyMaps[index]));
-      if (fancy) generatedNames.push(fancy);
+    cool: {
+      title: "Cool Name Ideas",
+      names: [
+        "Nova {n}", "Ghost {n}", "Blaze {n}",
+        "Frost {n}", "Echo {n}", "Rogue {n}",
+        "Storm {n}", "Ace {n}", "Viper {n}",
+        "Zen {n}", "Onyx {n}", "Shadow {n}",
+        "Ultra {n}", "Neo {n}", "Prime {n}",
+        "{n} Nova", "{n} Core", "{n} Orbit",
+        "{n} Legend", "{n} Zenith", "{n} Phantom",
+        "{n} Vision", "{n} Eclipse", "{n} Pulse",
+        "{n} Titan", "{n} Infinity", "{n} Rebel",
+        "{n} Apex", "{n} Cosmos", "{n} Velocity",
+        "Royal {n}"
+      ]
     }
-  });
+  };
 
-  generatedNames = [...new Set(generatedNames)];
-  selectedNames.clear();
+  const fonts = [
+    ["abcdefghijklmnopqrstuvwxyz",
+     "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏"],
+    ["abcdefghijklmnopqrstuvwxyz",
+     "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫"],
+    ["abcdefghijklmnopqrstuvwxyz",
+     "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇"],
+    ["abcdefghijklmnopqrstuvwxyz",
+     "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ"]
+  ];
 
-  renderNames();
-}
+  let activeCategory = "gaming";
+  let results = [];
+  let selected = new Set();
+  let favorites = readStorage("primeFavorites");
+  let history = readStorage("primeHistory");
 
-function renderNames() {
-  if (!stylesList) return;
+  function readStorage(key) {
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
 
-  stylesList.innerHTML = "";
+  function saveStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }
 
-  generatedNames.forEach(name => {
-    const item = document.createElement("div");
-    item.className = "name-item";
+  function getName() {
+    const input = $("nameInput") ||
+      document.querySelector('input[placeholder*="naam" i]') ||
+      document.querySelector('input[placeholder*="name" i]');
 
-    const label = document.createElement("span");
-    label.textContent = name;
-    label.style.flex = "1";
-    label.style.overflowWrap = "anywhere";
+    return ((input?.value || "").trim() || "PRIME")
+      .replace(/[<>]/g, "").slice(0, 40);
+  }
 
-    const copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.textContent = "Copy";
-    copyBtn.addEventListener("click", () => copyText(name));
+  function removeEmoji(text) {
+    return text
+      .replace(/\p{Extended_Pictographic}/gu, "")
+      .replace(/[\uFE0F\u200D\u20E3]/g, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+  }
 
-    const selectBtn = document.createElement("button");
-    selectBtn.type = "button";
-    selectBtn.textContent = selectedNames.has(name)
-      ? "Selected ✓" : "Select";
+  function stylize(text, index) {
+    if (index % 4 === 0) return text;
 
-    selectBtn.addEventListener("click", () => {
-      if (selectedNames.has(name)) {
-        selectedNames.delete(name);
+    const font = fonts[index % fonts.length];
+    const letters = [...font[0]];
+    const replacements = [...font[1]];
+
+    return [...text].map(char => {
+      const pos = letters.indexOf(char.toLowerCase());
+      if (pos < 0) return char;
+
+      const result = replacements[pos] || char;
+      return char === char.toUpperCase()
+        ? result.toUpperCase()
+        : result;
+    }).join("");
+  }
+
+  function isEmojiRemovalOn() {
+    const checkbox = $("removeEmoji") ||
+      document.querySelector('input[type="checkbox"][name*="emoji" i]');
+
+    return Boolean(checkbox?.checked);
+  }
+
+  function getResultsContainer() {
+    return $("stylesList") ||
+      $("resultsList") ||
+      $("results") ||
+      $("nameResults") ||
+      $("generatedNames") ||
+      document.querySelector(".styles-list") ||
+      document.querySelector(".results-list") ||
+      document.querySelector(".results-grid") ||
+      document.querySelector("#resultsContainer");
+  }
+
+  function showToast(message) {
+    let toast = $("toast");
+
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "primeToast";
+      toast.setAttribute("role", "status");
+      toast.style.cssText =
+        "position:fixed;bottom:22px;left:50%;transform:translateX(-50%);" +
+        "z-index:99999;padding:12px 18px;border-radius:12px;" +
+        "background:#222;color:white;max-width:90%;text-align:center;";
+      document.body.appendChild(toast);
+    }
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => {
+      toast.style.display = "none";
+    }, 1800);
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
       } else {
-        selectedNames.add(name);
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+
+        const success = document.execCommand("copy");
+        area.remove();
+
+        if (!success) throw new Error("Copy failed");
       }
 
-      renderNames();
+      showToast("Name copied!");
+    } catch {
+      showToast("Copy nahi hua. Name ko select karke copy karo.");
+    }
+  }
+
+  function categoryButtons() {
+    return [...document.querySelectorAll(
+      "[data-category], [data-cat], .cat, .category-btn, .category-button"
+    )].filter(button => button.tagName === "BUTTON" ||
+      button.getAttribute("role") === "button");
+  }
+
+  function detectCategory(button) {
+    const raw = [
+      button.dataset.category,
+      button.dataset.cat,
+      button.getAttribute("aria-label"),
+      button.textContent
+    ].filter(Boolean).join(" ").toLowerCase();
+
+    if (raw.includes("instagram")) return "instagram";
+    if (raw.includes("youtube")) return "youtube";
+    if (raw.includes("tiktok")) return "tiktok";
+    if (raw.includes("video") || raw.includes("creator") ||
+        raw.includes("reels") || raw.includes("film")) return "video";
+    if (raw.includes("gaming") || raw.includes("gamer")) return "gaming";
+    if (raw.includes("cool")) return "cool";
+
+    return null;
+  }
+
+  function updateCategoryButtons() {
+    categoryButtons().forEach(button => {
+      const category = detectCategory(button);
+      const active = category === activeCategory;
+
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function findButton(ids, words) {
+    for (const id of ids) {
+      const element = $(id);
+      if (element) return element;
+    }
+
+    return [...document.querySelectorAll("button, [role='button']")]
+      .find(element => {
+        const text = element.textContent.trim().toLowerCase();
+        return words.some(word => text === word ||
+          text.includes(word));
+      }) || null;
+  }
+
+  function render() {
+    const container = getResultsContainer();
+
+    if (!container) {
+      showToast("Results area nahi mila. HTML check karna hoga.");
+      return;
+    }
+
+    const category = categories[activeCategory] || categories.gaming;
+    const baseName = getName();
+
+    results = category.names.map((template, index) => {
+      let name = template.replace(/\{n\}/g, baseName);
+      name = stylize(name, index);
+
+      if (isEmojiRemovalOn()) name = removeEmoji(name);
+
+      return name;
     });
 
-    item.append(label, copyBtn, selectBtn);
-    stylesList.appendChild(item);
-  });
+    selected.clear();
+    container.replaceChildren();
 
-  if (count) count.textContent = generatedNames.length;
+    results.forEach((name, index) => {
+      const row = document.createElement("div");
+      row.className = "style";
 
-  if (listTitle) {
-    listTitle.textContent =
-      activeCat.charAt(0).toUpperCase() +
-      activeCat.slice(1) + " Names";
-  }
+      const number = document.createElement("span");
+      number.className = "num";
+      number.textContent = String(index + 1).padStart(2, "0");
 
-  updatePreview();
-}
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.setAttribute("aria-label", "Select name " + (index + 1));
 
-function updatePreview() {
-  if (previewText) {
-    previewText.textContent =
-      [...selectedNames].join("\n") ||
-      generatedNames[0] ||
-      "";
-  }
-}
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) selected.add(index);
+        else selected.delete(index);
+      });
 
-async function copyText(value) {
-  if (!value) {
-    showToast("No name to copy");
-    return;
-  }
+      const text = document.createElement("span");
+      text.className = "result";
+      text.textContent = name;
 
-  try {
-    await navigator.clipboard.writeText(value);
-    showToast("Copied successfully!");
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = value;
-    document.body.appendChild(area);
-    area.select();
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "copy";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", () => copyText(name));
 
-    const success = document.execCommand("copy");
-    area.remove();
-
-    showToast(success ? "Copied!" : "Copy failed");
-  }
-
-  try {
-    const history = JSON.parse(
-      localStorage.getItem("primeHistory") || "[]"
-    );
-
-    history.push(value);
-
-    localStorage.setItem(
-      "primeHistory",
-      JSON.stringify(history.slice(-50))
-    );
-  } catch {}
-}
-
-document.querySelectorAll(".cat").forEach(button => {
-  button.addEventListener("click", () => {
-    const category = button.dataset.cat;
-
-    if (!templates[category]) return;
-
-    activeCat = category;
-
-    document.querySelectorAll(".cat").forEach(btn => {
-      btn.classList.toggle("active", btn === button);
+      row.append(number, checkbox, text, copy);
+      container.appendChild(row);
     });
 
-    generateNames();
+    const title = $("listTitle") || $("resultsTitle");
+    if (title) title.textContent = category.title;
+
+    const count = $("count") || $("resultsCount");
+    if (count) count.textContent = String(results.length);
+
+    const preview = $("previewText") || $("namePreview");
+    if (preview) preview.textContent = results[0] || baseName;
+
+    updateCategoryButtons();
+
+    history.unshift({
+      name: baseName,
+      category: activeCategory,
+      time: Date.now()
+    });
+
+    history = history.slice(0, 50);
+    saveStorage("primeHistory", history);
+  }
+
+  // Category selection works with both data-cat and data-category.
+  document.addEventListener("click", event => {
+    const button = event.target.closest(
+      "[data-category], [data-cat], .cat, .category-btn, .category-button"
+    );
+
+    if (!button) return;
+
+    const category = detectCategory(button);
+    if (!category || !categories[category]) return;
+
+    event.preventDefault();
+    activeCategory = category;
+    render();
   });
-});
 
-generateBtn?.addEventListener("click", generateNames);
-nameInput?.addEventListener("input", generateNames);
-removeEmoji?.addEventListener("change", generateNames);
+  // Generate button.
+  const generateButton = findButton(
+    ["generateBtn", "generateNames", "generateButton"],
+    ["generate names", "generate my names", "generate"]
+  );
 
-document.getElementById("selectAll")?.addEventListener("click", () => {
-  selectedNames = new Set(generatedNames);
-  renderNames();
-});
-
-document.getElementById("clearSelected")?.addEventListener("click", () => {
-  selectedNames.clear();
-  renderNames();
-});
-
-document.getElementById("copySelected")?.addEventListener("click", () => {
-  if (selectedNames.size) {
-    copyText([...selectedNames].join("\n"));
-  } else {
-    showToast("Select names first");
+  if (generateButton) {
+    generateButton.addEventListener("click", event => {
+      event.preventDefault();
+      render();
+      showToast("New names generated!");
+    });
   }
-});
 
-document.getElementById("copyPreview")?.addEventListener("click", () => {
-  copyText(previewText?.textContent || "");
-});
+  // Live name preview.
+  const nameInput = $("nameInput") ||
+    document.querySelector('input[placeholder*="naam" i]') ||
+    document.querySelector('input[placeholder*="name" i]');
 
-function openModal(titleText, bodyText) {
-  const modal = document.getElementById("modal");
-
-  const title = document.getElementById("modalTitle");
-  const body = document.getElementById("modalBody");
-
-  if (title) title.textContent = titleText;
-  if (body) body.textContent = bodyText;
-  if (modal) modal.style.display = "flex";
-}
-
-document.getElementById("closeModal")?.addEventListener("click", () => {
-  const modal = document.getElementById("modal");
-  if (modal) modal.style.display = "none";
-});
-
-function openVIP() {
-  openModal(
-    "PRIME VIP",
-    "Premium features are coming soon."
-  );
-}
-
-document.getElementById("vipOpen")?.addEventListener("click", openVIP);
-document.getElementById("vipOpen2")?.addEventListener("click", openVIP);
-
-document.getElementById("favoritesBtn")?.addEventListener("click", () => {
-  openModal(
-    "Favorites",
-    "Select names to copy them. Favorite saving needs a separate save button."
-  );
-});
-
-document.getElementById("historyBtn")?.addEventListener("click", () => {
-  try {
-    const history = JSON.parse(
-      localStorage.getItem("primeHistory") || "[]"
-    );
-
-    openModal(
-      "Recent History",
-      history.length ? history.slice(-10).reverse().join("\n") :
-      "No history yet."
-    );
-  } catch {
-    showToast("History unavailable");
+  if (nameInput) {
+    nameInput.addEventListener("input", render);
+    nameInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        render();
+      }
+    });
   }
-});
 
-document.getElementById("moreBtn")?.addEventListener("click", () => {
-  openModal("More Features", "More features coming soon.");
-});
+  // Emoji removal.
+  const emojiCheckbox = $("removeEmoji") ||
+    document.querySelector('input[type="checkbox"][name*="emoji" i]');
 
-document.getElementById("aboutBtn")?.addEventListener("click", () => {
-  openModal(
-    "About PRIME",
-    "PRIME Name Generator creates names for gaming and social media."
+  if (emojiCheckbox) emojiCheckbox.addEventListener("change", render);
+
+  // Copy preview.
+  const copyPreview = findButton(
+    ["copyPreview", "copyName"],
+    ["copy name", "copy preview"]
   );
-});
 
-generateNames();
+  if (copyPreview) {
+    copyPreview.addEventListener("click", () => {
+      const preview = $("previewText") || $("namePreview");
+      copyText(preview?.textContent || results[0] || getName());
+    });
+  }
+
+  // Select all names.
+  const selectAll = findButton(
+    ["selectAll"],
+    ["select all"]
+  );
+
+  if (selectAll) {
+    selectAll.addEventListener("click", () => {
+      const container = getResultsContainer();
+      if (!container) return;
+
+      container.querySelectorAll('input[type="checkbox"]')
+        .forEach((box, index) => {
+          box.checked = true;
+          selected.add(index);
+        });
+
+      showToast("All names selected!");
+    });
+  }
+
+  // Copy all generated names.
+  const copyAll = findButton(
+    ["copyAll", "copySelected"],
+    ["copy all", "copy selected"]
+  );
+
+  if (copyAll) {
+    copyAll.addEventListener("click", () => {
+      const names = selected.size
+        ? [...selected].sort((a, b) => a - b).map(i => results[i])
+        : results;
+
+      if (names.length) copyText(names.join("\n"));
+      else showToast("Pehle names generate karo.");
+    });
+  }
+
+  // Clear selection.
+  const clearButton = findButton(
+    ["clearSelected", "clearSelection"],
+    ["clear selected", "clear"]
+  );
+
+  if (clearButton) {
+    clearButton.addEventListener("click", () => {
+      selected.clear();
+
+      const container = getResultsContainer();
+      container?.querySelectorAll('input[type="checkbox"]')
+        .forEach(box => box.checked = false);
+
+      showToast("Selection cleared!");
+    });
+  }
+
+  // Save current preview as a favorite.
+  const favoritesButton = findButton(
+    ["favoritesBtn", "favoriteBtn"],
+    ["favorites", "add to favorites"]
+  );
+
+  if (favoritesButton) {
+    favoritesButton.addEventListener("click", () => {
+      const preview = $("previewText") || $("namePreview");
+      const value = preview?.textContent || results[0] || getName();
+
+      if (!favorites.includes(value)) {
+        favorites.unshift(value);
+        favorites = favorites.slice(0, 100);
+        saveStorage("primeFavorites", favorites);
+      }
+
+      showToast("Saved to favorites!");
+    });
+  }
+
+  // Safe startup. No automatic clicks on unrelated buttons.
+  updateCategoryButtons();
+  render();
+
+  console.log("PRIME Name Generator JavaScript loaded.");
+});
